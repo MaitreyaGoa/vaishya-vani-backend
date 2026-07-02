@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin User Guide — VaishyaVaniParivar.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6d1a26;--maroon-deep:#3d0d14;--gold:#c9922a;--gold-light:#e8c46a;--gold-pale:#f5e6b8;--cream:#faf5eb;--ink:#1a0e09;--ink-soft:#5c4033;--green:#1f5c35;--line:rgba(201,146,42,0.2);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;}
+
+/* TOP BAR */
+.topbar{background:var(--maroon-deep);color:#fff;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+.topbar h1{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold-light);}
+.topbar p{font-size:0.78rem;opacity:0.6;margin-top:2px;}
+.topbar-right{font-size:0.8rem;opacity:0.7;}
+
+/* LAYOUT */
+.layout{display:flex;max-width:1100px;margin:0 auto;gap:28px;padding:32px 20px 80px;}
+.sidebar{width:220px;flex-shrink:0;}
+.sidebar-nav{position:sticky;top:24px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.sidebar-nav .nav-group-label{font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-soft);padding:14px 16px 6px;}
+.sidebar-nav a{display:block;padding:9px 16px;font-size:0.82rem;color:var(--ink-soft);text-decoration:none;border-left:3px solid transparent;transition:all 0.15s;}
+.sidebar-nav a:hover{background:var(--cream);color:var(--maroon);border-left-color:var(--gold);}
+.sidebar-nav .divider{height:1px;background:var(--line);margin:6px 0;}
+
+/* MAIN CONTENT */
+main{flex:1;min-width:0;}
+
+.section{margin-bottom:36px;}
+.section-anchor{display:block;height:1px;margin-top:-24px;padding-top:24px;}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
+.card h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--maroon-deep);margin-bottom:6px;}
+.card .subtitle{font-size:0.82rem;color:var(--ink-soft);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+
+/* FEATURE LIST */
+.feature-list{list-style:none;}
+.feature-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(232,220,196,0.5);align-items:flex-start;}
+.feature-list li:last-child{border-bottom:none;}
+.feature-list .ic{font-size:1.1rem;flex-shrink:0;margin-top:1px;width:24px;text-align:center;}
+.feature-list .text .name{font-size:0.9rem;font-weight:600;color:var(--ink);}
+.feature-list .text .desc{font-size:0.8rem;color:var(--ink-soft);margin-top:2px;line-height:1.5;}
+
+/* STEPS */
+.steps{counter-reset:step;}
+.step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start;}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fff;font-size:0.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-body .step-title{font-size:0.9rem;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.step-body .step-desc{font-size:0.82rem;color:var(--ink-soft);line-height:1.5;}
+
+/* TIPS */
+.tip{background:var(--gold-pale);border:1px solid rgba(201,146,42,0.3);border-radius:10px;padding:12px 16px;font-size:0.82rem;color:#6b4e00;margin-top:12px;line-height:1.6;}
+.tip strong{color:var(--maroon-deep);}
+.warning{background:#fbe4e4;border:1px solid rgba(163,32,32,0.2);border-radius:10px;padding:12px 16px;font-size:0.82rem;color:#6b0000;margin-top:12px;line-height:1.6;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:12px;}
+th{text-align:left;padding:8px 12px;background:var(--cream);font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);border-bottom:1px solid var(--line);}
+td{padding:10px 12px;border-bottom:1px solid rgba(232,220,196,0.4);color:var(--ink-soft);vertical-align:top;}
+td strong{color:var(--ink);}
+tr:last-child td{border-bottom:none;}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.68rem;font-weight:700;text-transform:uppercase;}
+.badge-green{background:#e3f5e6;color:var(--green);}
+.badge-gold{background:var(--gold-pale);color:#7a5200;}
+.badge-red{background:#fbe4e4;color:#a32020;}
+
+/* KEYBOARD SHORTCUT */
+kbd{background:#f0e8d5;border:1px solid #d8cdb8;border-radius:4px;padding:1px 6px;font-size:0.75rem;font-family:monospace;}
+
+/* LINK */
+.url{background:#f0e8d5;border-radius:6px;padding:6px 12px;font-size:0.82rem;font-family:monospace;display:inline-block;margin-top:6px;color:var(--maroon-deep);}
+
+@media(max-width:700px){.layout{flex-direction:column;}.sidebar{width:100%;}.sidebar-nav{position:static;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>VaishyaVaniParivar.com — Admin User Guide</h1>
+    <p>Master Admin Panel · For internal use only</p>
+  </div>
+  <div class="topbar-right">Last updated: July 2026</div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR NAV -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Getting Started</div>
+      <a href="#login">Logging In</a>
+      <a href="#overview">Dashboard Overview</a>
+      <div class="divider"></div>
+      <div class="nav-group-label">Approvals</div>
+      <a href="#approve-users">Approve Members</a>
+      <a href="#approve-business">Approve Businesses</a>
+      <a href="#approve-matrimony">Approve Matrimony</a>
+      <div class="divider"></div>
+      <div class="nav-group-label">Content</div>
+      <a href="#events">Add Events</a>
+      <a href="#news">Add News</a>
+      <a href="#jobs">Add Jobs</a>
+      <a href="#education">Add Education</a>
+      <a href="#temples">Temples & Trusts</a>
+      <a href="#directory">Community Directory</a>
+      <div class="divider"></div>
+      <div class="nav-group-label">Manage</div>
+      <a href="#taluka-admins">Taluka Admins</a>
+      <a href="#all-members">All Members</a>
+      <a href="#all-businesses">All Businesses</a>
+      <a href="#reg-stats">Registration Stats</a>
+      <a href="#locations">Location Data</a>
+      <div class="divider"></div>
+      <div class="nav-group-label">Reference</div>
+      <a href="#features">Full Feature List</a>
+      <a href="#rules">Important Rules</a>
+      <a href="#links">Quick Links</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- LOGIN -->
+    <div class="section">
+      <span class="section-anchor" id="login"></span>
+      <div class="card">
+        <h2>🔑 Logging In</h2>
+        <div class="subtitle">How to access the admin panel</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Go to the Admin Login page</div>
+            <div class="step-desc">Open your browser and go to:</div>
+            <div class="url">https://vaishyavaniparivar.com/admin-login.html</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Enter your credentials</div>
+            <div class="step-desc">Use the <strong>mobile number</strong> and <strong>password</strong> you created during the one-time admin setup. This is different from your regular member login.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">You're in</div>
+            <div class="step-desc">You'll be taken to the Admin Dashboard automatically. Your session lasts 12 hours — after that you'll need to log in again.</div>
+          </div>
+        </div>
+        <div class="warning">⚠️ Never share your admin login details. The admin panel has full control over the entire platform — approvals, deletions, and content.</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD OVERVIEW -->
+    <div class="section">
+      <span class="section-anchor" id="overview"></span>
+      <div class="card">
+        <h2>📊 Dashboard Overview</h2>
+        <div class="subtitle">What you see when you log in</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:16px;">The dashboard is split into a <strong>left sidebar</strong> (navigation) and a <strong>main content area</strong>. The homepage of the dashboard shows you live platform stats and any pending items needing your attention.</p>
+        <table>
+          <tr><th>Stat Card</th><th>What it shows</th></tr>
+          <tr><td><strong>Approved Members</strong></td><td>Total community members currently active on the platform</td></tr>
+          <tr><td><strong>Live Businesses</strong></td><td>Approved business listings publicly visible</td></tr>
+          <tr><td><strong>Matrimony Profiles</strong></td><td>Approved profiles visible in the matrimony portal</td></tr>
+          <tr><td><strong>Events / News / Jobs</strong></td><td>Count of live content in each category</td></tr>
+        </table>
+        <div class="tip">💡 <strong>Action Required panel:</strong> If any registrations or profiles are pending your approval, a red alert appears here with a direct link. Check this every time you log in.</div>
+      </div>
+    </div>
+
+    <!-- APPROVE USERS -->
+    <div class="section">
+      <span class="section-anchor" id="approve-users"></span>
+      <div class="card">
+        <h2>👤 Approving New Member Registrations</h2>
+        <div class="subtitle">Sidebar → Approvals → Pending Users</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:16px;">Every new registration goes into a <strong>Pending</strong> state first. Nothing is visible publicly until you approve it. This is how the platform stays trusted.</p>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">Click "Pending Users" in the sidebar</div><div class="step-desc">You'll see a table of everyone who has registered but not yet been approved.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><div class="step-title">Review each registration</div><div class="step-desc">Check: full name, mobile number, whether they opted into Business or Matrimony (💼 / ❤️ icons), and when they registered.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">Click ✓ Approve or ✗ Reject</div><div class="step-desc"><span class="badge badge-green">Approve</span> → member can log in and their profile is active. <span class="badge badge-red">Reject</span> → member cannot log in. Their data remains in the database but hidden.</div></div>
+        </div>
+        <div class="tip">💡 <strong>Tip:</strong> If a member opted into Business or Matrimony, approving their base registration does NOT automatically approve their business/matrimony profile — those have separate approval queues (see below).</div>
+      </div>
+    </div>
+
+    <!-- APPROVE BUSINESS -->
+    <div class="section">
+      <span class="section-anchor" id="approve-business"></span>
+      <div class="card">
+        <h2>💼 Approving Business Profiles</h2>
+        <div class="subtitle">Sidebar → Approvals → Pending Business</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:16px;">When a member registers with a business, their business listing stays hidden until you approve it separately here.</p>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">Click "Pending Business" in the sidebar</div><div class="step-desc">You'll see business logo, name, category, owner's name, and city.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><div class="step-title">Verify the business details</div><div class="step-desc">Check that the business name, category, and logo look legitimate and appropriate for the community directory.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">Approve or Reject</div><div class="step-desc">Once approved, the business appears in the Business Hub and on the homepage.</div></div>
+        </div>
+        <div class="tip">💡 <strong>To make a business "Featured":</strong> Go to All Businesses → find the business → run this in Neon SQL Editor: <code style="font-size:0.78rem;background:#f0e8d5;padding:2px 6px;border-radius:4px;">UPDATE business_profiles SET featured = TRUE WHERE id = [ID];</code> Featured businesses appear at the top of the Business Hub with a gold ribbon.</div>
+      </div>
+    </div>
+
+    <!-- APPROVE MATRIMONY -->
+    <div class="section">
+      <span class="section-anchor" id="approve-matrimony"></span>
+      <div class="card">
+        <h2>❤️ Approving Matrimony Profiles</h2>
+        <div class="subtitle">Sidebar → Approvals → Pending Matrimony</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:16px;">Matrimony profiles contain sensitive family information. Review carefully before approving.</p>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">Click "Pending Matrimony" in the sidebar</div><div class="step-desc">You'll see the profile photo, owner's name, age, gender, education, and native place.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><div class="step-title">Check the profile</div><div class="step-desc">Ensure the photo is appropriate, age is 18+, and the information looks genuine.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">Approve or Reject</div><div class="step-desc">Once approved, the profile appears in the Matrimony Portal and can receive interests from other members.</div></div>
+        </div>
+        <div class="warning">⚠️ <strong>Important:</strong> Family contact numbers are only shown to matched users. If a family wants to hide their contact, they need to ensure <code>phone_visible = false</code> in their profile (default setting).</div>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="section">
+      <span class="section-anchor" id="events"></span>
+      <div class="card">
+        <h2>📅 Adding & Managing Events</h2>
+        <div class="subtitle">Sidebar → Content → Events</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">Click "Events" in the sidebar, then "+ Add" button (top right)</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Fill in the event details</div>
+            <div class="step-desc">
+              <table style="margin-top:8px;">
+                <tr><th>Field</th><th>What to enter</th></tr>
+                <tr><td><strong>Title</strong></td><td>Event name (e.g. "Annual Vaishya Vani Sammelan 2026")</td></tr>
+                <tr><td><strong>Description</strong></td><td>Short description of the event</td></tr>
+                <tr><td><strong>Meta Line</strong></td><td>Location and date in one line: "📍 Ponda, Goa · 12 Aug 2026"</td></tr>
+                <tr><td><strong>Event Date</strong></td><td>Pick the date — powers the calendar view on Events page</td></tr>
+                <tr><td><strong>Venue / Location</strong></td><td>Full venue name and city</td></tr>
+                <tr><td><strong>External Link</strong></td><td>Registration link (Google Form, WhatsApp group, etc.) — optional</td></tr>
+                <tr><td><strong>Image</strong></td><td>Upload a photo OR paste an image URL</td></tr>
+                <tr><td><strong>Status</strong></td><td>Set to "Approved (live)" to make it visible immediately</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">Click Save</div><div class="step-desc">Event appears on the Events page immediately. Past events (date before today) automatically show in the "Past Events" tab.</div></div>
+        </div>
+        <div class="tip">💡 To <strong>edit</strong> an event: click ✎ Edit. To <strong>delete</strong>: click 🗑. Deleting is permanent — there is no undo.</div>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    <div class="section">
+      <span class="section-anchor" id="news"></span>
+      <div class="card">
+        <h2>📰 Adding News & Announcements</h2>
+        <div class="subtitle">Sidebar → Content → News</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">The most recently added news article automatically becomes the <strong>Featured Article</strong> (large card at the top of the News page). Older articles appear in the grid below.</p>
+        <p style="font-size:0.88rem;color:var(--ink-soft);">Same process as Events above — click "+ Add", fill Title, Description, Meta Line (can be a date like "🗓️ July 2026"), upload image, set Status to Approved, click Save.</p>
+        <div class="tip">💡 <strong>Good news articles to post:</strong> Registration milestone updates ("500 members registered!"), event recaps, success matrimony stories, community achievements, new business listings of note.</div>
+      </div>
+    </div>
+
+    <!-- JOBS -->
+    <div class="section">
+      <span class="section-anchor" id="jobs"></span>
+      <div class="card">
+        <h2>🧳 Adding Job Listings</h2>
+        <div class="subtitle">Sidebar → Content → Jobs</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">Post job opportunities from community businesses here.</p>
+        <table>
+          <tr><th>Field</th><th>What to enter</th></tr>
+          <tr><td><strong>Title</strong></td><td>Job title + company (e.g. "Accounts Executive — Hinde Hardware, Goa")</td></tr>
+          <tr><td><strong>Description</strong></td><td>Role details, requirements, how to apply</td></tr>
+          <tr><td><strong>Meta Line</strong></td><td>"💼 Full-time · Bicholim, Goa"</td></tr>
+          <tr><td><strong>External Link</strong></td><td>WhatsApp number or email to apply</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <span class="section-anchor" id="education"></span>
+      <div class="card">
+        <h2>🎓 Adding Education Listings</h2>
+        <div class="subtitle">Sidebar → Content → Education</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);">Use this for scholarships, mentorship programs, tuition announcements, coaching classes run by community members, and educational resources.</p>
+        <div class="tip">💡 Example: "Community Merit Scholarship 2026 — Applications open for students pursuing higher education. Contact: 98XXXXXXXX"</div>
+      </div>
+    </div>
+
+    <!-- TEMPLES -->
+    <div class="section">
+      <span class="section-anchor" id="temples"></span>
+      <div class="card">
+        <h2>🛕 Adding Temples & Trusts</h2>
+        <div class="subtitle">Sidebar → Content → Temples & Trusts</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);">List community temples, religious organisations, and charitable trusts here. Include address, contact person, and any upcoming festivals or programs in the description.</p>
+      </div>
+    </div>
+
+    <!-- DIRECTORY -->
+    <div class="section">
+      <span class="section-anchor" id="directory"></span>
+      <div class="card">
+        <h2>👥 Community Directory</h2>
+        <div class="subtitle">Sidebar → Content → Directory</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);">List community organisations, women's groups, youth clubs, and associations here. Registered individual families appear automatically once their profile is approved — this section is for <strong>organisations</strong>, not individuals.</p>
+      </div>
+    </div>
+
+    <!-- TALUKA ADMINS -->
+    <div class="section">
+      <span class="section-anchor" id="taluka-admins"></span>
+      <div class="card">
+        <h2>🗺️ Managing Taluka Admins</h2>
+        <div class="subtitle">Sidebar → Manage → Taluka Admins</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:16px;">Taluka Admins are trusted local people who can approve registrations from their own taluka. This helps drive registrations at the grassroots level.</p>
+
+        <h3 style="font-size:0.92rem;color:var(--maroon-deep);margin-bottom:10px;">Assigning a new Taluka Admin</h3>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">Click "+ Assign Taluka Admin" button</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><div class="step-title">Search for the member</div><div class="step-desc">Type their name or mobile number in the search box. They must already be a <strong>registered and approved member</strong> to be assigned.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">Select their State → District → Taluka</div><div class="step-desc">Pick the exact taluka they are responsible for. For "Rest of India" members, select only the district level.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><div class="step-title">Click Assign</div><div class="step-desc">They are now a Taluka Admin. They can log in with their regular member login and will see pending registrations from their taluka.</div></div>
+        </div>
+        <div class="tip">💡 To <strong>remove</strong> a Taluka Admin: click "Remove" next to their name. They revert to a regular member — they do not lose their community profile.</div>
+      </div>
+    </div>
+
+    <!-- ALL MEMBERS -->
+    <div class="section">
+      <span class="section-anchor" id="all-members"></span>
+      <div class="card">
+        <h2>🗂️ Viewing All Members</h2>
+        <div class="subtitle">Sidebar → Manage → All Members</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">A full table of every registered user on the platform — approved, pending, and rejected.</p>
+        <table>
+          <tr><th>Column</th><th>What it means</th></tr>
+          <tr><td><strong>Name / Mobile</strong></td><td>Member's registration details</td></tr>
+          <tr><td><strong>Location</strong></td><td>State / District they registered from</td></tr>
+          <tr><td><strong>Modules</strong></td><td>💼 = registered a business · ❤️ = registered for matrimony</td></tr>
+          <tr><td><strong>Status</strong></td><td><span class="badge badge-green">approved</span> = active · <span class="badge badge-gold">pending</span> = awaiting review · <span class="badge badge-red">rejected</span> = declined</td></tr>
+          <tr><td><strong>Role</strong></td><td>👑 Master Admin · 🗺️ Taluka Admin · Member</td></tr>
+          <tr><td><strong>🗑 Delete</strong></td><td>Permanently removes the member and all their data. Cannot be undone.</td></tr>
+        </table>
+        <div class="warning">⚠️ Deleting a member also deletes their business profile and matrimony profile permanently. Only delete if absolutely necessary (fake/spam account).</div>
+      </div>
+    </div>
+
+    <!-- ALL BUSINESSES -->
+    <div class="section">
+      <span class="section-anchor" id="all-businesses"></span>
+      <div class="card">
+        <h2>🏢 Viewing All Businesses</h2>
+        <div class="subtitle">Sidebar → Manage → All Businesses</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">Full list of all business profiles — approved and pending. Use this to review existing listings, check for duplicates, or remove inappropriate listings.</p>
+        <div class="tip">💡 <strong>To Feature a business</strong> (puts it at the top of the Business Hub with a gold ribbon): contact us to run the SQL command, or it can be done through the admin SQL editor in Neon.</div>
+      </div>
+    </div>
+
+    <!-- REG STATS -->
+    <div class="section">
+      <span class="section-anchor" id="reg-stats"></span>
+      <div class="card">
+        <h2>🎯 Registration Stats</h2>
+        <div class="subtitle">Sidebar → Registration Stats</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">This is your registration drive dashboard — tracking progress toward the goal of 90% community registration.</p>
+        <ul class="feature-list">
+          <li><div class="ic">📊</div><div class="text"><div class="name">Overall progress bar</div><div class="desc">Shows total approved members vs your target, as a percentage</div></div></li>
+          <li><div class="ic">🗺️</div><div class="text"><div class="name">State breakdown</div><div class="desc">Click any state to drill down to districts</div></div></li>
+          <li><div class="ic">📍</div><div class="text"><div class="name">District → Taluka drill-down</div><div class="desc">Click any district to see taluka-level counts — and which talukas have no admin assigned yet (shown in orange)</div></div></li>
+        </ul>
+        <div class="tip">💡 <strong>Strategy:</strong> Focus on talukas showing "None" under Admin Status — those are the areas where registration is lowest. Assign a Taluka Admin there first.</div>
+      </div>
+    </div>
+
+    <!-- LOCATION DATA -->
+    <div class="section">
+      <span class="section-anchor" id="locations"></span>
+      <div class="card">
+        <h2>📍 Fixing Location Data (States / Districts / Talukas)</h2>
+        <div class="subtitle">Via the backend API (no SQL needed)</div>
+        <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">If a taluka name is spelled wrong, missing, or needs to be added, you don't need to edit SQL. Use these API calls (can be done from the browser or any API tool):</p>
+        <table>
+          <tr><th>Action</th><th>How to do it</th></tr>
+          <tr><td><strong>Add a new taluka</strong></td><td>POST /api/admin/talukas with <code>{"district_id": X, "name": "New Taluka"}</code></td></tr>
+          <tr><td><strong>Rename a taluka</strong></td><td>PUT /api/admin/talukas/[ID] with <code>{"name": "Corrected Name"}</code></td></tr>
+          <tr><td><strong>Delete a taluka</strong></td><td>DELETE /api/admin/talukas/[ID] (blocked if users are registered under it)</td></tr>
+          <tr><td><strong>View full hierarchy</strong></td><td>GET /api/admin/hierarchy/[stateId]</td></tr>
+        </table>
+        <div class="tip">💡 Contact the developer (MHC Digital) if you need help with location corrections — it takes less than 5 minutes to fix any taluka name.</div>
+      </div>
+    </div>
+
+    <!-- FULL FEATURE LIST -->
+    <div class="section">
+      <span class="section-anchor" id="features"></span>
+      <div class="card">
+        <h2>✅ Complete Admin Feature List</h2>
+        <div class="subtitle">Everything the Master Admin can do</div>
+
+        <h3 style="font-size:0.85rem;font-weight:700;color:var(--maroon-deep);margin:16px 0 8px;">APPROVALS</h3>
+        <ul class="feature-list">
+          <li><div class="ic">✅</div><div class="text"><div class="name">Approve / Reject new member registrations</div><div class="desc">Controls who is a verified community member</div></div></li>
+          <li><div class="ic">✅</div><div class="text"><div class="name">Approve / Reject business profiles independently</div><div class="desc">Business approval is separate from member approval</div></div></li>
+          <li><div class="ic">✅</div><div class="text"><div class="name">Approve / Reject matrimony profiles independently</div><div class="desc">Matrimony approval is separate from member approval</div></div></li>
+          <li><div class="ic">✅</div><div class="text"><div class="name">Dashboard pending-items alert</div><div class="desc">Counts of pending items shown every time you log in</div></div></li>
+        </ul>
+
+        <h3 style="font-size:0.85rem;font-weight:700;color:var(--maroon-deep);margin:16px 0 8px;">CONTENT MANAGEMENT (no SQL, no code)</h3>
+        <ul class="feature-list">
+          <li><div class="ic">📅</div><div class="text"><div class="name">Add / Edit / Delete Events</div><div class="desc">With event date, venue, description, image, external registration link</div></div></li>
+          <li><div class="ic">📰</div><div class="text"><div class="name">Add / Edit / Delete News articles</div><div class="desc">Latest article becomes the featured article automatically</div></div></li>
+          <li><div class="ic">🧳</div><div class="text"><div class="name">Add / Edit / Delete Job listings</div><div class="desc">From community businesses</div></div></li>
+          <li><div class="ic">🎓</div><div class="text"><div class="name">Add / Edit / Delete Education listings</div><div class="desc">Scholarships, mentorship, classes</div></div></li>
+          <li><div class="ic">🛕</div><div class="text"><div class="name">Add / Edit / Delete Temples & Trusts</div><div class="desc">Community temples and charitable organisations</div></div></li>
+          <li><div class="ic">👥</div><div class="text"><div class="name">Add / Edit / Delete Community Directory entries</div><div class="desc">Organisations, clubs, women's groups</div></div></li>
+          <li><div class="ic">⭐</div><div class="text"><div class="name">Mark a business as Featured</div><div class="desc">Featured businesses appear first in Business Hub with a gold ribbon</div></div></li>
+        </ul>
+
+        <h3 style="font-size:0.85rem;font-weight:700;color:var(--maroon-deep);margin:16px 0 8px;">MEMBER MANAGEMENT</h3>
+        <ul class="feature-list">
+          <li><div class="ic">👁️</div><div class="text"><div class="name">View all members</div><div class="desc">Name, mobile, location, modules opted into, status, role, join date</div></div></li>
+          <li><div class="ic">🗑️</div><div class="text"><div class="name">Delete any member</div><div class="desc">Permanently removes account + business profile + matrimony profile</div></div></li>
+          <li><div class="ic">🏢</div><div class="text"><div class="name">View and delete business profiles</div><div class="desc">Full list of all businesses regardless of approval status</div></div></li>
+        </ul>
+
+        <h3 style="font-size:0.85rem;font-weight:700;color:var(--maroon-deep);margin:16px 0 8px;">TALUKA ADMIN SYSTEM</h3>
+        <ul class="feature-list">
+          <li><div class="ic">🗺️</div><div class="text"><div class="name">Assign any approved member as a Taluka Admin</div><div class="desc">Search by name or mobile, pick their State → District → Taluka</div></div></li>
+          <li><div class="ic">❌</div><div class="text"><div class="name">Remove a Taluka Admin</div><div class="desc">Reverts them to regular member, keeps their community profile</div></div></li>
+          <li><div class="ic">📋</div><div class="text"><div class="name">View all assigned Taluka Admins</div><div class="desc">Full list with their assigned region and who assigned them</div></div></li>
+        </ul>
+
+        <h3 style="font-size:0.85rem;font-weight:700;color:var(--maroon-deep);margin:16px 0 8px;">REGISTRATION STATS</h3>
+        <ul class="feature-list">
+          <li><div class="ic">🎯</div><div class="text"><div class="name">Overall registration progress bar</div><div class="desc">Total approved members vs your target, shown as percentage</div></div></li>
+          <li><div class="ic">📊</div><div class="text"><div class="name">State-level breakdown</div><div class="desc">Member count per state with a visual bar</div></div></li>
+          <li><div class="ic">📍</div><div class="text"><div class="name">District-level drill-down</div><div class="desc">Click any state to see district counts</div></div></li>
+          <li><div class="ic">🔍</div><div class="text"><div class="name">Taluka-level drill-down</div><div class="desc">Click any district to see taluka counts AND which talukas have no admin assigned</div></div></li>
+        </ul>
+
+        <h3 style="font-size:0.85rem;font-weight:700;color:var(--maroon-deep);margin:16px 0 8px;">LOCATION DATA</h3>
+        <ul class="feature-list">
+          <li><div class="ic">➕</div><div class="text"><div class="name">Add new states, districts, talukas</div><div class="desc">Via admin API — no code deployment needed</div></div></li>
+          <li><div class="ic">✏️</div><div class="text"><div class="name">Rename any state, district, or taluka</div><div class="desc">Fix spelling errors or update official names</div></div></li>
+          <li><div class="ic">🗑️</div><div class="text"><div class="name">Delete unused talukas</div><div class="desc">Only possible if no users are registered under them</div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- IMPORTANT RULES -->
+    <div class="section">
+      <span class="section-anchor" id="rules"></span>
+      <div class="card">
+        <h2>⚠️ Important Rules for Admins</h2>
+        <div class="subtitle">Please follow these guidelines carefully</div>
+        <ul class="feature-list">
+          <li><div class="ic">🔒</div><div class="text"><div class="name">Never share your admin login</div><div class="desc">The admin panel has full delete access. Keep your password private and change it regularly.</div></div></li>
+          <li><div class="ic">👁️</div><div class="text"><div class="name">Always verify before approving</div><div class="desc">If a registration looks suspicious (fake name, unrecognised family), reject it or contact the person first before approving.</div></div></li>
+          <li><div class="ic">🚫</div><div class="text"><div class="name">Never approve inappropriate profile photos</div><div class="desc">Matrimony profile photos must be decent and clearly show the person's face. Reject any inappropriate images.</div></div></li>
+          <li><div class="ic">⏰</div><div class="text"><div class="name">Approve within 48 hours</div><div class="desc">Members expect quick approval. Try to review the pending queue at least every 48 hours.</div></div></li>
+          <li><div class="ic">🗑️</div><div class="text"><div class="name">Deletions are permanent</div><div class="desc">There is no "undo" for deleting a member or listing. Only delete when absolutely certain.</div></div></li>
+          <li><div class="ic">📱</div><div class="text"><div class="name">Contact details are confidential</div><div class="desc">Family phone numbers visible in matrimony profiles are shared in good faith. Do not misuse or share them outside the platform.</div></div></li>
+          <li><div class="ic">📋</div><div class="text"><div class="name">Delete sample data before launch</div><div class="desc">All listings with "[SAMPLE]" in the title are demo data. Delete them before publicly promoting the platform. (All Members → delete the 2 "Demo Seed Account" users).</div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="section">
+      <span class="section-anchor" id="links"></span>
+      <div class="card">
+        <h2>🔗 Quick Links</h2>
+        <div class="subtitle">All important URLs in one place</div>
+        <table>
+          <tr><th>Page</th><th>URL</th></tr>
+          <tr><td><strong>Homepage</strong></td><td><code>vaishyavaniparivar.com/index.html</code></td></tr>
+          <tr><td><strong>Admin Login</strong></td><td><code>vaishyavaniparivar.com/admin-login.html</code></td></tr>
+          <tr><td><strong>Admin Dashboard</strong></td><td><code>vaishyavaniparivar.com/admin-dashboard.html</code></td></tr>
+          <tr><td><strong>Registration Form</strong></td><td><code>vaishyavaniparivar.com/register.html</code></td></tr>
+          <tr><td><strong>Member Login</strong></td><td><code>vaishyavaniparivar.com/member-login.html</code></td></tr>
+          <tr><td><strong>Business Hub</strong></td><td><code>vaishyavaniparivar.com/business-hub.html</code></td></tr>
+          <tr><td><strong>Matrimony Portal</strong></td><td><code>vaishyavaniparivar.com/matrimony.html</code></td></tr>
+          <tr><td><strong>Events</strong></td><td><code>vaishyavaniparivar.com/events.html</code></td></tr>
+          <tr><td><strong>News</strong></td><td><code>vaishyavaniparivar.com/news.html</code></td></tr>
+          <tr><td><strong>Pricing / Plans</strong></td><td><code>vaishyavaniparivar.com/pricing.html</code></td></tr>
+          <tr><td><strong>Privacy Policy</strong></td><td><code>vaishyavaniparivar.com/privacy.html</code></td></tr>
+          <tr><td><strong>Terms of Service</strong></td><td><code>vaishyavaniparivar.com/terms.html</code></td></tr>
+          <tr><td><strong>Backend API Health</strong></td><td><code>vaishya-vani-backend.onrender.com/api/health</code></td></tr>
+          <tr><td><strong>Developer / Support</strong></td><td>Maitreya Hinde · 7358425108 · MHC Digital</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
