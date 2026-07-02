@@ -84,6 +84,10 @@ app.use('/api', memberAuthRouter);
 const interestsRouter = require('./routes/interests');
 app.use('/api', interestsRouter);
 
+// Plans and Payments (Razorpay)
+const paymentsRouter = require('./routes/payments');
+app.use('/api', paymentsRouter);
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
