@@ -52,6 +52,10 @@ nav{position:sticky;top:0;z-index:50;background:rgba(250,245,235,0.92);backdrop-
 
 .biz-card{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;transition:all 0.22s ease;cursor:pointer;text-decoration:none;color:inherit;display:block;}
 .biz-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -12px rgba(109,26,38,0.2);border-color:rgba(201,146,42,0.5);}
+.biz-card.is-featured{border:2px solid var(--gold);box-shadow:0 4px 14px rgba(201,146,42,0.15);}
+.biz-card.is-featured:hover{box-shadow:0 16px 32px -12px rgba(201,146,42,0.35);}
+.featured-ribbon{background:linear-gradient(135deg,var(--gold),#a87520);color:#fff;font-size:0.65rem;font-weight:700;padding:3px 10px;border-radius:0 0 8px 0;position:absolute;top:0;left:0;text-transform:uppercase;letter-spacing:0.06em;}
+.biz-card-wrap{position:relative;}
 .biz-card-img{width:100%;height:150px;object-fit:cover;background:var(--cream);display:block;}
 .biz-card-body{padding:16px;}
 .biz-cat{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:6px;}
@@ -246,15 +250,18 @@ async function loadResults(params){
     document.getElementById('resultsCount').textContent=`${data.total} business${data.total!==1?'es':''}`;
     if(!data.businesses.length){grid.innerHTML='<div class="empty">No businesses found. Try different filters.</div>';return;}
     grid.innerHTML=data.businesses.map(b=>`
-      <a class="biz-card" href="business-detail.html?id=${b.id}">
-        <img class="biz-card-img" src="${b.logo_image_url||'https://placehold.co/600x300/faf5eb/c9922a?text='+encodeURIComponent(b.business_name)}" alt="${b.business_name}" onerror="this.src='https://placehold.co/600x300/faf5eb/c9922a?text=Business'">
+      <div class="biz-card-wrap">
+        <a class="biz-card${b.featured ? ' is-featured' : ''}" href="business-detail.html?id=${b.id}">
+          ${b.featured ? '<div class="featured-ribbon">⭐ Featured</div>' : ''}
+          <img class="biz-card-img" src="${b.logo_image_url||'https://placehold.co/600x300/faf5eb/c9922a?text='+encodeURIComponent(b.business_name)}" alt="${b.business_name}" onerror="this.src='https://placehold.co/600x300/faf5eb/c9922a?text=Business'">
         <div class="biz-card-body">
           <div class="biz-cat">${b.category||'General'}</div>
           <div class="biz-name">${b.business_name}</div>
           <div class="biz-desc">${b.description?b.description.substring(0,80)+'…':''}</div>
           <div class="biz-location">📍 ${[b.taluka_name,b.district_name,b.state_name].filter(Boolean).join(', ')||b.city||'—'}</div>
         </div>
-      </a>`).join('');
+      </a>
+      </div>`).join('');
     // Pagination
     if(data.pages>1){
       let pgs='';
