@@ -28,8 +28,8 @@ router.get('/businesses', h(async (req, res) => {
   if (int(q.district_id)) add('b.district_id = ?', int(q.district_id));
   const w = 'WHERE ' + where.join(' AND ');
   const [list, count, cats] = await Promise.all([
-    pool.query(`SELECT b.id, b.business_name, b.category, b.city, b.description, b.logo_image_url, b.featured, d.name AS district_name, s.name AS state_name, ${RATING}
-      ${JOINS} ${w} ORDER BY b.featured DESC NULLS LAST, b.approved_at DESC NULLS LAST, b.id DESC LIMIT ${size} OFFSET ${offset}`, params),
+    pool.query(`SELECT b.id, b.business_name, b.category, b.city, b.description, b.logo_image_url, b.featured, COALESCE(b.spotlight_until >= CURRENT_DATE, FALSE) AS spotlight, d.name AS district_name, s.name AS state_name, ${RATING}
+      ${JOINS} ${w} ORDER BY COALESCE(b.spotlight_until >= CURRENT_DATE, FALSE) DESC, b.featured DESC NULLS LAST, b.approved_at DESC NULLS LAST, b.id DESC LIMIT ${size} OFFSET ${offset}`, params),
     pool.query(`SELECT COUNT(*)::int AS n ${JOINS} ${w}`, params),
     pool.query(`SELECT DISTINCT b.category ${JOINS} WHERE ${LIVE} AND b.category IS NOT NULL ORDER BY 1`),
   ]);
@@ -39,7 +39,7 @@ router.get('/businesses', h(async (req, res) => {
 router.get('/businesses/:id', h(async (req, res) => {
   const { rows: [b] } = await pool.query(
     `SELECT b.id, b.business_name, b.category, b.description, b.contact_number, b.address, b.city, b.website_url, b.social_links, b.logo_image_url,
-       b.featured, b.approval_status, u.full_name AS owner_name, s.name AS state_name, d.name AS district_name, t.name AS taluka_name, b.user_id = $2 AS mine, ${RATING},
+       b.featured, COALESCE(b.spotlight_until >= CURRENT_DATE, FALSE) AS spotlight, b.approval_status, u.full_name AS owner_name, s.name AS state_name, d.name AS district_name, t.name AS taluka_name, b.user_id = $2 AS mine, ${RATING},
        COALESCE((SELECT json_agg(p.url ORDER BY p.id) FROM business_photos p WHERE p.business_id = b.id), '[]') AS photos
      ${JOINS} WHERE b.id = $1 AND (${LIVE} OR b.user_id = $2)`, [idParam(req.params.id), req.user.id]);
   if (!b) throw new UserError('Business not found.', 404);
