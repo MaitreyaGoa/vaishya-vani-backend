@@ -1,7 +1,9 @@
-// config/db.js
-// PostgreSQL connection pool — uses environment variables from .env
+// config/db.js — PostgreSQL connection pool (values come from environment variables)
 require('dotenv').config();
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// Return DATE columns as plain 'YYYY-MM-DD' text so dates never shift by a day
+types.setTypeParser(1082, (v) => v);
 
 const pool = new Pool({
   host: process.env.DB_HOST || 'localhost',
@@ -9,15 +11,10 @@ const pool = new Pool({
   user: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'vaishya_vani_connect',
-  ssl: { rejectUnauthorized: false }
+  // Neon needs SSL. Set DB_SSL=false only for a database on your own computer.
+  ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false },
 });
 
-pool.on('connect', () => {
-  console.log('✅ Connected to PostgreSQL database');
-});
-
-pool.on('error', (err) => {
-  console.error('❌ Unexpected PostgreSQL error:', err);
-});
+pool.on('error', (err) => console.error('Unexpected PostgreSQL error:', err.message));
 
 module.exports = pool;

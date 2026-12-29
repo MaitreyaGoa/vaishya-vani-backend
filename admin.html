@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin | Vaishya Vani Parivar</title><link rel="icon" href="data:image/webp;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6d1a26;--deep:#3d0d14;--gold:#a87417;--goldline:#e3cfa3;--cream:#fbf7ee;--card:#fff;--ink:#22140f;--soft:#6a564b;--line:#eadfcb;--ok:#2c6b45;--bad:#a4262c;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--deep);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem)}h2{font-size:1.35rem}h3{font-size:1.1rem}
+a{color:var(--maroon)}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid var(--maroon);background:var(--maroon);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--deep)}.btn.line{background:transparent;color:var(--maroon)}.btn.line:hover{background:#f4e9da}
+.btn.ok{background:var(--ok);border-color:var(--ok)}.btn.bad{background:transparent;border-color:var(--bad);color:var(--bad)}.btn.sm{min-height:36px;padding:5px 14px;font-size:.88rem}
+.btn[disabled]{opacity:.55;cursor:default}
+.link{background:none;border:0;padding:6px 0;color:var(--maroon);text-decoration:underline;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
+.stack>*+*{margin-top:16px}.soft{color:var(--soft)}.small{font-size:.88rem}.center{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:#f3ead9;color:#6b4a0c}
+.tag.approved{background:#e2f0e7;color:var(--ok)}.tag.rejected{background:#f8e3e3;color:var(--bad)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px;scrollbar-width:none}
+.tabs a,.tabs button{flex:none;padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--soft);font-weight:600;font-size:.93rem;border:1px solid transparent;background:none;cursor:pointer}
+.tabs .on{background:var(--card);border-color:var(--goldline);color:var(--maroon)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:block;min-width:0}.f.wide{grid-column:1/-1}.f>span{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+.f small{display:block;color:var(--soft);margin-top:4px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cdbb9b;border-radius:10px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--maroon);flex:none}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick label{position:relative;border:1.5px solid #cdbb9b;border-radius:12px;padding:10px 16px;cursor:pointer;background:#fff;font-weight:600}
+.pick input{position:absolute;opacity:0}.pick label:has(:checked){border-color:var(--maroon);background:#f8ecea;color:var(--maroon)}.pick label:has(:focus-visible){outline:3px solid var(--gold)}
+.err{color:var(--bad);font-weight:600}.err:empty{display:none}
+.empty{text-align:center;padding:44px 16px;color:var(--soft)}
+.load{padding:60px 16px;text-align:center;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 20px}.facts dt{font-size:.82rem;color:var(--soft)}.facts dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.ph{background:#efe4cf;display:grid;place-items:center;color:var(--gold);font:700 1.6rem 'Playfair Display',serif;overflow:hidden}
+.ph.acc{width:92px;height:92px;border-radius:50%}.ph img{font-size:.8rem;width:100%;height:100%;object-fit:cover}
+#toast{position:fixed;left:50%;top:76px;width:max-content;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;border-radius:12px;max-width:min(90vw,460px);z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+dialog{border:0;border-radius:18px;padding:24px;width:min(560px,calc(100vw - 28px));max-height:88vh;margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(40,12,12,.5)}
+dialog.big{width:min(820px,calc(100vw - 20px))}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+@media(max-width:640px){.form{grid-template-columns:1fr}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+body{background:#faf8f4;flex-direction:row}
+aside{width:236px;flex:none;background:#fff;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+aside .b{display:flex;gap:10px;align-items:center;font:700 1.05rem 'Playfair Display',serif;color:var(--deep);padding:0 10px 14px}aside .b img{width:38px;border-radius:50%}
+aside a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}aside a.on{background:#f5e9da;color:var(--maroon);font-weight:700}
+aside a b{background:var(--maroon);color:#fff;border-radius:10px;min-width:22px;text-align:center;font-size:.78rem;padding:2px 6px}aside .sp{margin-top:auto}
+main{flex:1;min-width:0;padding:28px clamp(16px,3vw,40px) 60px;max-width:1080px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.nums .card b{display:block;font:700 1.8rem/1.2 'Playfair Display',serif;color:var(--maroon)}.nums a{text-decoration:none;color:inherit}
+.entry{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px}.entry .ph{width:110px;height:110px;border-radius:14px}.entry .acts{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+.line{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}.line:first-child{border:0}.line .ph{width:48px;height:48px;border-radius:10px;font-size:1.1rem}.line .who{display:flex;gap:12px;align-items:center;flex:1;min-width:220px}
+.btn.line{display:inline-flex;padding:9px 20px;border:1.5px solid var(--maroon);flex-wrap:nowrap}.btn.line.sm{padding:5px 14px}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.search input{flex:1;min-width:180px}.search select{width:auto}
+.publish{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.publish a{text-decoration:none;color:inherit}.publish a:hover{border-color:var(--gold)}
+@media(max-width:800px){body{flex-direction:column}aside{width:auto;height:auto;flex-direction:row;overflow-x:auto;padding:8px 10px;border:0;border-bottom:1px solid var(--line);z-index:10}aside .b{display:none}aside a{flex:none;gap:8px;padding:9px 12px}aside .sp{margin:0}.entry{grid-template-columns:72px minmax(0,1fr)}.entry .ph{width:72px;height:72px}}
+</style>
+</head>
+<body>
+<aside id="side"></aside><main id="main"><div class="load">Loading…</div></main><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:5000/api' : 'https://vaishya-vani-backend.onrender.com/api';
+const SUPPORT = '917358425108';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+};
+let token = store.get('vvp_session');
+
+// t`...` builds HTML and makes every inserted value safe unless it is itself t`...`
+class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const part = (v) => (v instanceof Safe ? v.s : Array.isArray(v) ? v.map(part).join('') : v === null || v === undefined || v === false ? '' : esc(v));
+const t = (s, ...v) => new Safe(s.reduce((a, x, i) => a + part(v[i - 1]) + x));
+const put = (el, html) => { el.innerHTML = part(html); return el; };
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 3500);
+}
+async function api(path, { method = 'GET', body } = {}) {
+  const headers = {};
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (body && !(body instanceof FormData)) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(body); }
+  const slow = setTimeout(() => toast('Starting up. The first visit can take up to a minute.'), 5000);
+  let res;
+  try { res = await fetch(API + path, { method, headers, body }); }
+  catch (e) { throw new Error('Could not connect. Please check your internet and try again.'); }
+  finally { clearTimeout(slow); }
+  const data = res.status === 204 ? null : await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 401 && token) { token = null; store.set('vvp_session', null); location.reload(); }
+    throw new Error(data.error || 'Something went wrong. Please try again.');
+  }
+  return data;
+}
+
+// ---------- Google sign-in ----------
+let googleReady;
+function loadGoogle() {
+  googleReady ||= (async () => {
+    const { google_client_id } = await api('/config');
+    if (!google_client_id) throw new Error('Google sign-in is being set up. Please check back soon.');
+    await new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = ok;
+      s.onerror = () => no(new Error('Google sign-in could not load. Please try again.')); document.head.append(s);
+    });
+    google.accounts.id.initialize({ client_id: google_client_id, callback: async ({ credential }) => {
+      try {
+        ({ token } = await api('/auth/google', { method: 'POST', body: { credential, invite: store.get('vvp_invite') } }));
+        store.set('vvp_session', token); await onSignedIn();
+      } catch (e) { toast(e.message); }
+    } });
+  })();
+  googleReady.catch(() => { googleReady = null; });
+  return googleReady;
+}
+async function googleButton(el) {
+  try { await loadGoogle(); google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: 280 }); }
+  catch (e) { put(el, t`<p class="soft">${e.message}</p>`); }
+}
+function signOut() { token = null; store.set('vvp_session', null); window.google?.accounts?.id?.disableAutoSelect(); location.href = location.pathname; location.reload(); }
+
+// ---------- Small display helpers ----------
+const date = (d, o = { day: 'numeric', month: 'short', year: 'numeric' }) => (d ? new Date(d.length === 10 ? d + 'T00:00:00' : d).toLocaleDateString('en-IN', o) : '');
+const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const place = (x) => [...new Set([x.village || x.city, x.taluka_name, x.district_name, x.state_name].filter(Boolean))].join(', ');
+const photo = (url, name, cls = '') => t`<div class="ph ${cls}">${url ? t`<img src="${url}" alt="${name || ''}" loading="lazy">` : (name || '?').trim()[0].toUpperCase()}</div>`;
+const waLink = (num, text = '') => `https://wa.me/${num ? '91' + String(num).replace(/\D/g, '').slice(-10) : ''}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : null);
+const facts = (list) => t`<dl class="facts">${list.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => t`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`;
+const pager = (d) => (d.pages > 1 ? t`<div class="pager"><button class="btn line sm" data-page="${d.page - 1}" ${d.page <= 1 ? t`disabled` : ''}>Previous</button><span class="soft">${d.page} of ${d.pages}</span><button class="btn line sm" data-page="${d.page + 1}" ${d.page >= d.pages ? t`disabled` : ''}>Next</button></div>` : '');
+
+function openDialog(html, big) {
+  const d = document.createElement('dialog'); if (big) d.className = 'big';
+  put(d, html); document.body.append(d); d.addEventListener('close', () => d.remove());
+  d.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) d.close(); });
+  d.showModal(); return d;
+}
+// Ask before something that cannot be undone, or ask for a reason
+function ask(title, text, yes, { reason } = {}) {
+  return new Promise((ok) => {
+    const d = openDialog(t`<form class="stack"><h2>${title}</h2><p>${text}</p>
+      ${reason ? t`<label class="f"><span>Reason (the member will see this)</span><textarea name="reason" required maxlength="300"></textarea></label>` : ''}
+      <div class="row"><button class="btn">${yes}</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+    let result = null;
+    $('form', d).onsubmit = (e) => { e.preventDefault(); result = reason ? e.target.reason.value.trim() : true; if (result) d.close(); };
+    d.addEventListener('close', () => ok(result));
+  });
+}
+
+// ---------- Forms (the website and the admin panel use the same ones) ----------
+const CATEGORIES = ['Grocery & super market', 'Hotel & restaurant', 'Catering', 'Jewellery', 'Clothing & textiles', 'Hardware & building material', 'Electronics & computers', 'Software & IT', 'Automobile', 'Real estate', 'Medical & health', 'Education & coaching', 'Printing & stationery', 'Travel & transport', 'Finance & insurance', 'Legal & accounts', 'Beauty & wellness', 'Agriculture & trading', 'Manufacturing', 'Event & photography', 'Other'];
+const FIELDS = {
+  member: [
+    { n: 'full_name', l: 'Full name', r: 1, a: 'name' }, { n: 'mobile_number', l: 'Mobile number', r: 1, y: 'tel', a: 'tel-national', h: '10 digits. The admin uses this to contact you.' },
+    { n: 'photo', l: 'Your photo', y: 'image', r: 1, cur: 'photo', h: 'A clear, recent photo of your face.', w: 1 },
+    { y: 'place' }, { n: 'village', l: 'Village / town', r: 1 }, { n: 'occupation', l: 'Occupation' },
+    { n: 'address', l: 'Address' }, { n: 'community_reference', l: 'A community member who knows you', h: 'Helps the admin verify you faster.' },
+  ],
+  matrimony: [
+    { n: 'profile_for', l: 'This profile is for', y: 'pick', o: ['Self', 'Son', 'Daughter', 'Brother', 'Sister', 'Relative'], r: 1, w: 1 },
+    { n: 'candidate_name', l: 'Name of the bride / groom', r: 1 }, { n: 'gender', l: 'Bride or groom', y: 'pick', o: [['Female', 'Bride'], ['Male', 'Groom']], r: 1 },
+    { n: 'photo', l: 'Photo', y: 'image', r: 1, cur: 'profile_photo_url', w: 1 },
+    { head: 'Horoscope', note: 'Used to find guna matches. Birth date and time stay private until you accept an interest.' },
+    { n: 'date_of_birth', l: 'Date of birth', y: 'date', r: 1 }, { n: 'birth_time', l: 'Time of birth', y: 'time', r: 1, h: 'Indian time. As exact as you can.' },
+    { n: 'time_unknown', y: 'check', l: 'Birth time is not known (horoscope matching will not work without it)', w: 1 },
+    { n: 'birth_place', l: 'Place of birth', r: 1 }, { n: 'manglik', l: 'Manglik', y: 'select', o: ["Don't know", 'No', 'Yes', 'Partial'] },
+    { n: 'gotra', l: 'Gotra' }, { n: 'horoscope', l: 'Horoscope image (optional)', y: 'image', cur: 'horoscope_url' },
+    { head: 'Details' },
+    { n: 'education', l: 'Education', r: 1 }, { n: 'profession', l: 'Profession', r: 1 }, { n: 'height', l: 'Height', p: '5 ft 6 in' },
+    { n: 'marital_status', l: 'Marital status', y: 'select', o: ['Never married', 'Divorced', 'Widowed'], r: 1 },
+    { n: 'native_place', l: 'Native place', r: 1 }, { n: 'current_location', l: 'Living in' }, { n: 'language_preference', l: 'Languages' },
+    { n: 'family_contact', l: 'Family contact number', y: 'tel', r: 1, h: 'Shown only after you accept an interest.' },
+    { n: 'family_introduction', l: 'About the person and family', y: 'area', w: 1 },
+    { n: 'phone_visible', y: 'check', l: 'Show the contact number to all verified members', w: 1 },
+  ],
+  business: [
+    { n: 'business_name', l: 'Business name', r: 1 }, { n: 'category', l: 'Category', y: 'select', o: CATEGORIES, r: 1 },
+    { n: 'description', l: 'What you do', y: 'area', r: 1, w: 1, p: 'Products, services, timings, offers' },
+    { n: 'logo', l: 'Logo or main picture', y: 'image', cur: 'logo_image_url' }, { n: 'photos', l: 'More pictures (up to 5)', y: 'image', many: 1, cur: 'photos', h: 'New pictures replace the earlier ones.' },
+    { n: 'contact_number', l: 'Business contact number', y: 'tel', r: 1 }, { n: 'city', l: 'City / village', r: 1 }, { y: 'place' },
+    { n: 'address', l: 'Address', w: 1 }, { n: 'website_url', l: 'Website', p: 'example.com' }, { n: 'social_links', l: 'Instagram or Facebook link' },
+    { n: 'donation_amount', l: 'Donation you are willing to give (₹)', y: 'number', w: 1, h: 'Only a pledge, no payment now. Only you and the Master Admin see it.' },
+  ],
+};
+// strict = member's own form (required marks on); admin edits are free
+function fields(kind, v = {}, strict = true) {
+  return FIELDS[kind].map((f) => {
+    const val = v[f.n] ?? '', req = strict && f.r, star = req ? '' : strict && !['check', 'image'].includes(f.y) && f.l ? t` <span class="soft" style="font-weight:400">(optional)</span>` : '';
+    if (f.head) return t`<div class="f wide" style="border-top:1px solid var(--line);padding-top:16px"><h3>${f.head}</h3>${f.note ? t`<small>${f.note}</small>` : ''}</div>`;
+    if (f.y === 'place') return [['state_id', 'State'], ['district_id', 'District'], ['taluka_id', 'Taluka']].map(([n, l]) => t`<label class="f"><span>${l}</span><select name="${n}" data-val="${v[n] ?? ''}" ${strict ? t`required` : ''}><option value="">Choose</option></select></label>`);
+    if (f.y === 'check') return t`<label class="check f wide"><input type="checkbox" name="${f.n}" ${(f.n === 'time_unknown' ? v.date_of_birth && !v.birth_time : val === true) ? t`checked` : ''}><span style="font-weight:500;margin:0">${f.l}</span></label>`;
+    if (f.y === 'pick') return t`<fieldset class="f ${f.w ? 'wide' : ''}" style="border:0;padding:0"><span>${f.l}</span><div class="pick">${f.o.map((o) => { const [x, y] = Array.isArray(o) ? o : [o, o]; return t`<label><input type="radio" name="${f.n}" value="${x}" ${val === x ? t`checked` : ''} ${req ? t`required` : ''}>${y}</label>`; })}</div></fieldset>`;
+    let c;
+    if (f.y === 'select') { const o = val && !f.o.includes(val) ? [val, ...f.o] : f.o; c = t`<select name="${f.n}" ${req ? t`required` : ''}>${f.r || !strict ? t`<option value="">Choose</option>` : ''}${o.map((x) => t`<option ${x === val ? t`selected` : ''}>${x}</option>`)}</select>`; }
+    else if (f.y === 'area') c = t`<textarea name="${f.n}" ${req ? t`required` : ''} placeholder="${f.p || ''}">${val}</textarea>`;
+    else if (f.y === 'image') {
+      const cur = [].concat(v[f.cur] || []).filter(safeUrl);
+      c = t`${cur.length ? t`<div class="row" style="margin-bottom:8px">${cur.map((u) => t`<img src="${u}" alt="Current picture" style="width:72px;height:72px;object-fit:cover;border-radius:10px">`)}</div>` : ''}<input type="file" name="${f.n}" accept="image/jpeg,image/png,image/webp" ${f.many ? t`multiple` : ''} ${req && !cur.length ? t`required` : ''}>`;
+    } else c = t`<input name="${f.n}" type="${f.y || 'text'}" value="${f.y === 'time' ? String(val).slice(0, 5) : val}" ${req ? t`required` : ''} placeholder="${f.p || ''}" ${f.a ? t`autocomplete="${f.a}"` : ''} ${f.y === 'number' ? t`min="0" step="1" inputmode="numeric"` : ''}>`;
+    return t`<label class="f ${f.w ? 'wide' : ''}"><span>${f.l}${star}</span>${c}${f.h ? t`<small>${f.h}</small>` : ''}</label>`;
+  });
+}
+// Fill State > District > Taluka lists and keep them in step
+async function placePicker(root) {
+  const [s, d, k] = ['state_id', 'district_id', 'taluka_id'].map((n) => $(`[name=${n}]`, root));
+  if (!s) return;
+  const fill = async (el, path, val) => {
+    const list = path ? await api(path) : [];
+    put(el, t`<option value="">Choose</option>${list.map((x) => t`<option value="${x.id}">${x.name}</option>`)}`);
+    if (val && list.some((x) => String(x.id) === String(val))) el.value = val;
+    return list.length;
+  };
+  const districts = (v) => fill(d, s.value && '/districts/' + s.value, v);
+  const talukas = async (v) => { if (!k) return; const n = await fill(k, d.value && '/talukas/' + d.value, v); k.closest('.f').hidden = d.value && !n; if (s.required) k.required = !(d.value && !n); };
+  s.onchange = async () => { await districts(); await talukas(); }; d.onchange = () => talukas();
+  await fill(s, '/states', s.dataset.val); await districts(d.dataset.val); await talukas(k?.dataset.val);
+}
+function timeToggle(root) {
+  const c = $('[name=time_unknown]', root), i = $('[name=birth_time]', root);
+  if (!c) return;
+  const strict = i.required, sync = () => { i.disabled = c.checked; i.required = strict && !c.checked; };
+  c.onchange = sync; sync();
+}
+// Shrink photos on the phone before upload, so slow connections work
+async function shrink(file) {
+  if (!file.type.startsWith('image/') || file.size < 300000) return file;
+  try {
+    const img = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.84));
+    return b && b.size < file.size ? new File([b], 'photo.jpg', { type: 'image/jpeg' }) : file;
+  } catch (e) { return file; }
+}
+async function formBody(form, only) {
+  const out = new FormData();
+  for (const [k, v] of new FormData(form)) {
+    if (only && !only.includes(k)) continue;
+    if (v instanceof File) { if (v.size) out.append(k, await shrink(v)); } else out.append(k, v);
+  }
+  return out;
+}
+// Handles the button, double taps and errors for every form
+function onSubmit(form, work) {
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const b = $('button:not([type=button])', form), err = $('.err', form), label = b.textContent;
+    b.disabled = true; b.textContent = 'Saving…'; if (err) err.textContent = '';
+    try { await work(form); } catch (x) { if (err) { err.textContent = x.message; err.scrollIntoView({ block: 'center' }); } else toast(x.message); }
+    b.disabled = false; b.textContent = label;
+  };
+}
+
+
+let me = null, sum = null, view = 0;
+const main = $('#main'), KIND = { member: 'Members', matrimony: 'Matrimony', business: 'Businesses' }, ONE = { member: 'Member', matrimony: 'Matrimony', business: 'Business' };
+const TYPES = {
+  event: ['Events', 'Event', 'Meetings, functions, festivals'], news: ['News', 'News item', 'Announcements and updates'], gallery: ['Photos', 'Photo', 'Pictures from functions'],
+  story: ['Success stories', 'Success story', 'Couples who met here'], committee: ['Committee', 'Committee member', 'Office bearers. Write the post in the short line'], job: ['Jobs', 'Job', 'Openings for the community'],
+  education: ['Education', 'Education item', 'Scholarships and guidance'], temple: ['Temples & trusts', 'Temple or trust', 'Community temples and trusts'], directory: ['Organisations', 'Organisation', 'Mandals and associations'],
+};
+async function onSignedIn() { me = await api('/me'); route(); }
+async function side() {
+  sum = await api('/admin/summary'); const n = Object.values(sum.pending).reduce((a, b) => a + b, 0), here = location.hash.split('/')[1] || 'approvals';
+  const L = [['approvals', 'Approvals', n], ...Object.keys(KIND).map((k) => [k, KIND[k]]), ...(sum.is_master ? [['publish', 'Publish'], ['questions', 'Daily questions'], ['admins', 'Taluka admins'], ['numbers', 'Numbers'], ['places', 'Place names']] : [])];
+  put($('#side'), t`<div class="b"><img src="data:image/webp;base64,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" alt="">Admin</div>${L.map(([h, l, c]) => t`<a href="#/${h}" class="${h === here ? 'on' : ''}">${l}${c ? t`<b>${c}</b>` : ''}</a>`)}<a class="sp" href="index.html">Open website</a><a href="#" onclick="signOut();return false">Sign out</a>`);
+}
+const PAGES = { approvals, publish, questions, admins, numbers, places, member: (s) => entries(s, 'member'), matrimony: (s) => entries(s, 'matrimony'), business: (s) => entries(s, 'business') };
+async function route() {
+  if (!me) { put($('#side'), ''); $('#side').hidden = true; put(main, t`<div class="card center stack" style="max-width:420px;margin:12vh auto"><h1>Admin sign in</h1><p class="soft">Use the Google account set up as admin.</p><div id="g" style="display:grid;place-items:center;min-height:44px"></div></div>`); googleButton($('#g')); return; }
+  $('#side').hidden = false;
+  if (!me.is_admin) { $('#side').hidden = true; put(main, t`<div class="empty stack"><p>${me.email} is not an admin account.</p><button class="btn" onclick="signOut()">Use another account</button><p><a href="index.html">Open website</a></p></div>`); return; }
+  const mine = ++view, [, p = 'approvals', ...a] = location.hash.split('/');
+  const show = (h) => { if (mine === view) { put(main, h); return true; } return false; };
+  show(t`<div class="load">Loading…</div>`); scrollTo(0, 0);
+  try { await side(); await (Object.hasOwn(PAGES, p) && (sum.is_master || ['approvals', 'member', 'matrimony', 'business'].includes(p)) ? PAGES[p] : approvals)(show, a); }
+  catch (e) { show(t`<div class="empty stack"><p>${e.message}</p><button class="btn line" onclick="route()">Try again</button></div>`); }
+}
+addEventListener('hashchange', route);
+const act = async (fn) => { try { const r = await fn(); toast(r.message); route(); } catch (e) { toast(e.message); } };
+const LABEL = { draft: 'Form not sent', pending: 'Waiting', approved: 'Approved', rejected: 'Not approved' };
+const badge = (s) => t`<span class="tag ${s}">${LABEL[s]}</span>`;
+const nameOf = (k, x) => (k === 'member' ? x.full_name : k === 'business' ? x.business_name : x.name);
+
+// Everything an admin needs to decide, on one card
+const DETAIL = {
+  member: (x) => [['Mobile', x.mobile_number], ['Google account', x.email], ['Place', place(x)], ['Address', x.address], ['Occupation', x.occupation], ['Known to', x.community_reference]],
+  matrimony: (x) => [['For', x.profile_for], ['Bride or groom', { Male: 'Groom', Female: 'Bride' }[x.gender]], ['Birth', [date(x.date_of_birth), x.birth_time?.slice(0, 5), x.birth_place].filter(Boolean).join(', ')], ['Age', x.age], ['Horoscope', x.horoscope && `${x.horoscope.nakshatra}, ${x.horoscope.rashi}`], ['Manglik', x.manglik], ['Marital status', x.marital_status], ['Education', x.education], ['Profession', x.profession], ['Height', x.height], ['Native place', x.native_place], ['Living in', x.current_location], ['Gotra', x.gotra], ['Family contact', x.family_contact], ['About', x.family_introduction], ['Member', `${x.owner_name}, ${x.owner_mobile || ''}`], ['Place', place(x)]],
+  business: (x) => [['Category', x.category], ['Details', x.description], ['Phone', x.contact_number], ['Address', [x.address, x.city].filter(Boolean).join(', ')], ['Website', x.website_url], ['Social', x.social_links], ['Donation pledge', x.donation_amount && rupees(x.donation_amount)], ['Member', `${x.owner_name}, ${x.owner_mobile || ''}`], ['Place', place({ ...x, city: null })]],
+};
+const wa = (k, x) => { const m = k === 'member' ? x.mobile_number : x.owner_mobile; return m ? t`<a class="btn line sm" target="_blank" rel="noopener" href="${waLink(m, `Namaskar ${k === 'member' ? x.full_name : x.owner_name}, this is the admin of Vaishya Vani Parivar.`)}">WhatsApp</a>` : ''; };
+const blocked = (k, x) => k !== 'member' && x.owner_status !== 'approved';
+const full = (k, x) => t`<article class="card entry">${photo(x.photo, nameOf(k, x))}<div class="stack"><div class="row between"><div><span class="small soft">${ONE[k]}</span><h2>${nameOf(k, x)}</h2></div>${badge(x.approval_status)}</div>${facts(DETAIL[k](x))}
+  ${x.photos?.length ? t`<div class="row">${x.photos.map((u) => t`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Business picture" style="width:84px;height:84px;object-fit:cover;border-radius:10px"></a>`)}</div>` : ''}${safeUrl(x.horoscope_url) ? t`<a href="${x.horoscope_url}" target="_blank" rel="noopener">Open horoscope image</a>` : ''}${x.rejection_reason ? t`<p class="err">Reason given: ${x.rejection_reason}</p>` : ''}</div>
+  <div class="acts row">${x.approval_status === 'draft' ? '' : t`${x.approval_status !== 'approved' ? t`<button class="btn ok" data-do="approve" data-k="${k}" data-id="${x.id}" ${blocked(k, x) ? t`disabled` : ''}>Approve</button>` : ''}${x.approval_status !== 'rejected' && x.role !== 'master_admin' ? t`<button class="btn bad" data-do="reject" data-k="${k}" data-id="${x.id}">${x.approval_status === 'approved' ? 'Take down' : 'Reject'}</button>` : ''}`}${sum.is_master ? t`<button class="btn line" data-do="edit" data-k="${k}" data-id="${x.id}">Edit</button>` : ''}${wa(k, x)}${blocked(k, x) ? t`<span class="small soft">Approve the member first.</span>` : ''}</div></article>`;
+
+const seen = {}; // entries on screen, so buttons can find them
+const keep = (k, items) => items.forEach((x) => { seen[k + x.id] = x; });
+async function doIt(b) {
+  const { do: what, k, id } = b.dataset, x = seen[k + id];
+  if (what === 'approve') { b.disabled = true; act(() => api(`/admin/review/${k}/${id}`, { method: 'POST', body: { action: 'approved' } })); }
+  if (what === 'reject') { const reason = await ask(`${x.approval_status === 'approved' ? 'Take down' : 'Reject'} ${nameOf(k, x)}?`, 'They can correct it and send it again.', 'Confirm', { reason: true }); if (reason) act(() => api(`/admin/review/${k}/${id}`, { method: 'POST', body: { action: 'rejected', reason } })); }
+  if (what === 'feature') act(() => api('/admin/feature/' + id, { method: 'POST', body: { featured: !x.featured } }));
+  if (what === 'delete' && await ask(`Delete ${nameOf(k, x)}?`, k === 'member' ? 'This also deletes their matrimony profile and businesses. It cannot be undone.' : 'This cannot be undone.', 'Delete')) act(() => api(`/admin/entry/${k}/${id}`, { method: 'DELETE' }));
+  if (what === 'view') {
+    const d = openDialog(t`${full(k, x)}<p style="margin-top:14px"><button class="btn line sm" data-close>Close</button></p>`, true);
+    $$('[data-do]', d).forEach((y) => { y.onclick = () => { d.close(); doIt(y); }; });
+  }
+  if (what === 'edit') edit(k, x);
+}
+main.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) doIt(b); });
+
+// Change any detail of any entry
+async function edit(k, x) {
+  const v = { ...x, full_name: x.full_name };
+  const d = openDialog(t`<form class="stack"><h2>Edit ${nameOf(k, x)}</h2><p class="soft small">${k === 'member' && x.email ? `Signs in as ${x.email}. ` : ''}Changes are live at once and the member is notified.</p><div class="form">${fields(k, v, false)}</div><p class="err" role="alert"></p><div class="row"><button class="btn">Save changes</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`, true);
+  const f = $('form', d); timeToggle(f);
+  onSubmit(f, async () => { const r = await api(`/admin/entry/${k}/${x.id}`, { method: 'PUT', body: await formBody(f) }); d.close(); toast(r.message); route(); });
+  await placePicker(f).catch((e) => toast(e.message));
+}
+
+// ---------- Pages ----------
+async function approvals(show) {
+  const lists = await Promise.all(Object.keys(KIND).map(async (k) => { const d = await api(`/admin/list/${k}?status=pending`); keep(k, d.items); return d.items.map((x) => full(k, x)); })), n = lists.flat().length;
+  const more = Object.values(sum.pending).reduce((a, b) => a + b, 0) - n;
+  show(t`<div class="head"><div><h1>Approvals</h1><p class="soft">${n ? 'Check the details, then approve or reject. Nothing is visible to members until you approve it.' : ''}</p></div></div>
+    ${n ? t`<div class="stack">${lists}</div>${more > 0 ? t`<p class="center soft" style="margin-top:16px">${more} more will appear as you clear these.</p>` : ''}` : t`<div class="card empty"><h2>All done</h2><p>Nothing is waiting for approval.</p></div>`}`);
+}
+async function entries(show, k) {
+  if (!show(t`<div class="head"><h1>${KIND[k]}</h1></div><form class="search"><input name="q" type="search" placeholder="Name or mobile number" aria-label="Search"><select name="status" aria-label="Status"><option value="">All</option>${Object.entries(LABEL).filter(([s]) => k === 'member' || s !== 'draft').map(([s, l]) => t`<option value="${s}">${l}</option>`)}</select><button class="btn">Search</button></form><div class="card" id="list"></div>`)) return;
+  const f = $('form', main), el = $('#list');
+  const load = async (page = 1) => {
+    const d = await api(`/admin/list/${k}?${new URLSearchParams([...new FormData(f), ['page', page]])}`); keep(k, d.items);
+    put(el, d.items.length ? t`${d.items.map((x) => t`<div class="line"><div class="who">${photo(x.photo, nameOf(k, x))}<div><b>${nameOf(k, x)}</b> ${badge(x.approval_status)}${x.featured ? t` <span class="tag">Featured</span>` : ''}<br><span class="small soft">${[k === 'member' ? x.mobile_number : x.owner_name, k === 'business' && x.donation_amount && 'Pledge ' + rupees(x.donation_amount), place(k === 'business' ? x : { ...x, city: null })].filter(Boolean).join(' | ')}</span></div></div>
+      <div class="row"><button class="btn line sm" data-do="view" data-k="${k}" data-id="${x.id}">View</button>${sum.is_master ? t`<button class="btn line sm" data-do="edit" data-k="${k}" data-id="${x.id}">Edit</button>${k === 'business' ? t`<button class="btn line sm" data-do="feature" data-k="${k}" data-id="${x.id}">${x.featured ? 'Unfeature' : 'Feature'}</button>` : ''}${x.role === 'master_admin' ? '' : t`<button class="btn bad sm" data-do="delete" data-k="${k}" data-id="${x.id}">Delete</button>`}` : ''}</div></div>`)}${pager(d)}` : t`<p class="empty">Nothing found.</p>`);
+    $$('[data-page]', el).forEach((b) => { b.onclick = () => load(b.dataset.page); });
+  };
+  f.onsubmit = (e) => { e.preventDefault(); load().catch((x) => toast(x.message)); }; f.status.onchange = () => f.requestSubmit(); await load();
+}
+async function publish(show, [type]) {
+  if (!TYPES[type]) return show(t`<div class="head"><div><h1>Publish</h1><p class="soft">Choose what you want to add. It goes live for members at once.</p></div></div><div class="publish">${Object.entries(TYPES).map(([k, [l, , h]]) => t`<a class="card" href="#/publish/${k}"><h3>${l}</h3><p class="small soft">${h}</p></a>`)}<a class="card" href="#/questions"><h3>Daily questions</h3><p class="small soft">The question members answer each day</p></a></div>`);
+  const [title, one] = TYPES[type], list = await api('/admin/content/' + type);
+  if (!show(t`<div class="head"><div><p class="small"><a href="#/publish">Publish</a></p><h1>${title}</h1></div><button class="btn" id="add">Add ${one.toLowerCase()}</button></div><div class="card">${list.length ? list.map((x, i) => t`<div class="line"><div class="who">${photo(x.image_url, x.title)}<div><b>${x.title}</b><br><span class="small soft">${[date(x.event_date), x.location, x.meta_line].filter(Boolean).join(' | ') || date(x.created_at)}</span></div></div><div class="row"><button class="btn line sm" data-e="${i}">Edit</button><button class="btn bad sm" data-x="${i}">Delete</button></div></div>`) : t`<p class="empty">Nothing here yet. This section stays hidden on the website until you add something.</p>`}</div>`)) return;
+  const form = (x) => {
+    const d = openDialog(t`<form class="stack"><h2>${x ? 'Edit' : 'Add'} ${one.toLowerCase()}</h2><label class="f"><span>${type === 'committee' ? 'Name' : type === 'gallery' ? 'Caption' : 'Title'}</span><input name="title" required maxlength="200" value="${x?.title || ''}"></label>
+      ${type === 'gallery' ? '' : t`<label class="f"><span>${type === 'committee' ? 'About (optional)' : 'Details'}</span><textarea name="description" maxlength="5000">${x?.description || ''}</textarea></label>`}
+      <label class="f"><span>Picture${type === 'gallery' ? '' : ' (optional)'}</span>${x?.image_url ? t`<img src="${x.image_url}" alt="Current picture" style="width:90px;border-radius:10px;margin-bottom:8px">` : ''}<input type="file" name="image" accept="image/jpeg,image/png,image/webp" ${type === 'gallery' && !x ? t`required` : ''}></label>
+      <div class="form">${type === 'event' ? t`<label class="f"><span>Date</span><input type="date" name="event_date" required value="${x?.event_date || ''}"></label>` : ''}${['event', 'job', 'temple', 'gallery', 'directory'].includes(type) ? t`<label class="f"><span>Place</span><input name="location" maxlength="200" value="${x?.location || ''}"></label>` : ''}${type === 'gallery' ? '' : t`<label class="f"><span>${type === 'committee' ? 'Post (President, Secretary…)' : 'Short line under the title (optional)'}</span><input name="meta_line" maxlength="200" value="${x?.meta_line || ''}"></label><label class="f"><span>Link (optional)</span><input name="external_link" value="${x?.external_link || ''}"></label>`}</div>
+      <label class="check"><input type="checkbox" name="featured" ${x?.featured ? t`checked` : ''}><span>Show at the top</span></label><p class="err" role="alert"></p><div class="row"><button class="btn">${x ? 'Save' : 'Publish'}</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+    onSubmit($('form', d), async (f) => { const r = await api('/admin/content/' + (x ? x.id : type), { method: x ? 'PUT' : 'POST', body: await formBody(f) }); d.close(); toast(r.message); route(); });
+  };
+  $('#add').onclick = () => form(); $$('[data-e]').forEach((b) => { b.onclick = () => form(list[b.dataset.e]); });
+  $$('[data-x]').forEach((b) => { b.onclick = async () => { const x = list[b.dataset.x]; if (await ask(`Delete "${x.title}"?`, 'This cannot be undone.', 'Delete')) act(() => api('/admin/content/' + x.id, { method: 'DELETE' })); }; });
+}
+async function questions(show) {
+  const list = await api('/admin/questions');
+  if (!show(t`<div class="head"><div><h1>Daily questions</h1><p class="soft">Members get one a day, in turn. ${list.length} questions last ${list.length} days, then repeat.</p></div></div><form class="card stack" style="margin-bottom:18px"><div class="form"><label class="f wide"><span>New question</span><input name="question" required maxlength="200"></label><label class="f"><span>First answer</span><input name="option_a" required maxlength="80"></label><label class="f"><span>Second answer</span><input name="option_b" required maxlength="80"></label></div><p class="err"></p><button class="btn">Add question</button></form><div class="card">${list.map((q) => t`<div class="line"><div class="who"><div><b>${q.question}</b><br><span class="small soft">${q.option_a} / ${q.option_b}. ${q.answers} answers</span></div></div><button class="btn bad sm" data-x="${q.id}">Delete</button></div>`)}</div>`)) return;
+  onSubmit($('form', main), async (f) => { const r = await api('/admin/questions', { method: 'POST', body: Object.fromEntries(new FormData(f)) }); toast(r.message); route(); });
+  $$('[data-x]').forEach((b) => { b.onclick = async () => { if (await ask('Delete this question?', 'Its answers are deleted too.', 'Delete')) act(() => api('/admin/questions/' + b.dataset.x, { method: 'DELETE' })); }; });
+}
+async function admins(show) {
+  const list = await api('/admin/taluka-admins');
+  if (!show(t`<div class="head"><div><h1>Taluka admins</h1><p class="soft">They can approve people from their own area only. They cannot edit, delete or publish.</p></div><button class="btn" id="add">Add taluka admin</button></div><div class="card">${list.length ? list.map((x) => t`<div class="line"><div class="who"><div><b>${x.full_name}</b><br><span class="small soft">${[x.taluka_name || 'Whole district', x.district_name, x.state_name, x.mobile_number].filter(Boolean).join(', ')}</span></div></div><button class="btn bad sm" data-x="${x.id}">Remove</button></div>`) : t`<p class="empty">No taluka admins yet.</p>`}</div>`)) return;
+  $$('[data-x]').forEach((b) => { b.onclick = async () => { if (await ask('Remove this taluka admin?', 'They stay a normal member.', 'Remove')) act(() => api('/admin/taluka-admins/' + b.dataset.x, { method: 'DELETE' })); }; });
+  $('#add').onclick = async () => {
+    const d = openDialog(t`<form class="stack"><h2>Add taluka admin</h2><label class="f"><span>Approved member</span><input id="find" type="search" placeholder="Type a name or mobile number"></label><div id="found"></div><input type="hidden" name="user_id"><div class="form">${[['state_id', 'State'], ['district_id', 'District'], ['taluka_id', 'Taluka']].map(([n, l]) => t`<label class="f"><span>${l}</span><select name="${n}"></select></label>`)}</div><p class="small soft">Leave Taluka empty to give the whole district.</p><p class="err"></p><div class="row"><button class="btn">Add</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`), f = $('form', d);
+    let timer; $('#find', d).oninput = (e) => { clearTimeout(timer); timer = setTimeout(async () => { if (e.target.value.trim().length < 2) return; try { const r = await api('/admin/list/member?status=approved&q=' + encodeURIComponent(e.target.value)); put($('#found', d), t`<div class="pick">${r.items.slice(0, 8).map((m) => t`<label><input type="radio" name="pick" value="${m.id}">${m.full_name}<br><span class="small soft">${place(m)}</span></label>`)}</div>`); } catch (x) { toast(x.message); } }, 300); };
+    onSubmit(f, async () => { const r = await api('/admin/taluka-admins', { method: 'POST', body: { user_id: f.pick?.value, taluka_id: f.taluka_id.value, district_id: f.district_id.value } }); d.close(); toast(r.message); route(); });
+    await placePicker(f);
+  };
+}
+async function numbers(show, [sid, did]) {
+  const rows = await api('/admin/areas?' + new URLSearchParams({ ...(sid && { state_id: sid }), ...(did && { district_id: did }) })), a = sum.activity;
+  show(t`<div class="head"><h1>Numbers</h1></div><div class="nums"><div class="card"><b>${sum.approved.member}</b>approved members</div><div class="card"><b>${a.joined}</b>signed up in 7 days</div><div class="card"><b>${a.day}</b>visited in the last day</div><div class="card"><b>${a.week}</b>visited in 7 days</div><div class="card"><b>${a.invited}</b>came by invite</div><div class="card"><b>${sum.approved.matrimony}</b>matrimony profiles</div><div class="card"><b>${sum.approved.business}</b>businesses</div><div class="card"><b>${rupees(sum.donations.total)}</b>pledged by ${sum.donations.count}</div></div>
+    <div class="card" style="margin-top:18px"><h2>Members by area</h2>${sid ? t`<p><a href="#/numbers${did ? '/' + sid : ''}">Back</a></p>` : ''}${rows.map((r) => t`<div class="line"><span>${did ? r.name : t`<a href="#/numbers/${sid ? sid + '/' : ''}${r.id}">${r.name}</a>`}</span><b>${r.members}</b></div>`)}</div>`);
+}
+async function places(show) {
+  if (!show(t`<div class="head"><div><h1>Place names</h1><p class="soft">Correct a district or taluka name, or add a missing one.</p></div></div><form class="card stack"><div class="form"><label class="f"><span>State</span><select name="state_id"></select></label><label class="f"><span>District</span><select name="district_id"></select></label><label class="f"><span>Taluka</span><select name="taluka_id"></select></label><label class="f"><span>New name</span><input name="name" maxlength="100"></label></div><p class="err"></p><div class="row"><button type="button" class="btn" data-p="taluka-add">Add as a taluka</button><button type="button" class="btn line" data-p="taluka-rename">Rename this taluka</button><button type="button" class="btn line" data-p="district-add">Add as a district</button><button type="button" class="btn line" data-p="district-rename">Rename this district</button></div></form>`)) return;
+  const f = $('form', main); f.onsubmit = (e) => e.preventDefault(); await placePicker(f);
+  $$('[data-p]').forEach((b) => { b.onclick = async () => {
+    const [k, w] = b.dataset.p.split('-'), id = f[k + '_id'].value, parent = k === 'taluka' ? f.district_id.value : f.state_id.value, name = f.elements.name.value.trim();
+    if (!name || (w === 'add' ? !parent : !id)) return toast(!name ? 'Please type the name.' : `Please choose the ${w === 'add' ? (k === 'taluka' ? 'district' : 'state') : k} first.`);
+    act(() => api(`/admin/places/${k}${w === 'add' ? '' : '/' + id}`, { method: w === 'add' ? 'POST' : 'PUT', body: { name, parent_id: parent } }));
+  }; });
+}
+(async () => { try { if (token) me = await api('/me'); } catch (e) { toast(e.message); } route(); })();
+</script>
+</body></html>

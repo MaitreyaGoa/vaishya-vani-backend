@@ -1,57 +1,38 @@
-# Vaishya Vani Connect — Backend (Phase 0)
+# Vaishya Vani Parivar
 
-## What's in this delivery
-- Node.js + Express server skeleton
-- PostgreSQL schema: `states`, `districts`, `talukas`, `users`, `roles`, `admin_assignments`, `otp_verifications`
-- Seed data: full State → District → Taluka hierarchy for Goa, Maharashtra, Karnataka, Kerala + "Rest of India"
-  - **Goa**: 2 districts, 12 talukas ✅
-  - **Kerala**: 14 districts, 78 taluks — verified against Kerala Revenue Dept records ✅
-  - **Maharashtra**: 36 districts, ~350 talukas — sourced from Maharashtra govt district records ✅
-  - **Karnataka**: 31 districts, ~220 talukas — sourced from Karnataka govt district records ✅
-- **Admin location-management API** (`/api/admin/states`, `/api/admin/districts`, `/api/admin/talukas`) — lets Master Admin add, rename, or remove any state/district/taluka entry. This is the safety net for the Maharashtra/Karnataka data: if any taluka name is outdated, missing, or wrong, it can be fixed directly through the admin panel — no code redeploy needed.
-- Basic public API routes to fetch states/districts/talukas (powers the registration form's location drill-down)
+Website: https://www.vaishyavaniparivar.com
 
-## A note on data accuracy
-Maharashtra and Karnataka government sources don't fully agree on exact taluka counts (active reorganization is ongoing — new taluks get added every few years). What's seeded here is the most complete and recent consolidated list available. Treat it as a strong starting point, not gospel — use the new admin panel routes to correct anything your Taluka Admins flag as wrong when they register.
+- `index.html` is the whole website. `admin.html` is the admin panel. GitHub Pages serves both.
+- `server.js`, `routes/`, `lib/`, `middleware/`, `config/` are the API, which runs on Render.
+- `migrations/` holds the database changes, run in Neon's SQL Editor.
 
-## Setup steps
-1. Install PostgreSQL locally (or use a free-tier hosted DB like Render/Railway/Supabase).
-2. Create the database:
-   ```
-   createdb vaishya_vani_connect
-   ```
-3. Copy `.env.example` to `.env` and fill in your real DB credentials.
-4. Install dependencies:
-   ```
-   npm install
-   ```
-5. Run migrations (creates tables):
-   ```
-   npm run migrate
-   ```
-6. Run seeds (populates states/districts/talukas):
-   ```
-   npm run seed
-   ```
-7. Start the server:
-   ```
-   npm run dev
-   ```
-8. Test it's working:
-   - `GET http://localhost:5000/api/health`
-   - `GET http://localhost:5000/api/states`
-   - `GET http://localhost:5000/api/districts/1` (replace 1 with a real state id)
-   - `GET http://localhost:5000/api/talukas/1` (replace 1 with a real district id)
-   - `GET http://localhost:5000/api/admin/hierarchy/1` (full district+taluka tree for a state — useful to spot-check accuracy)
+## Go live, in this order
 
-## Admin correction examples
-```
-POST /api/admin/talukas        { "district_id": 5, "name": "New Taluka Name" }
-PUT  /api/admin/talukas/42     { "name": "Corrected Spelling" }
-DELETE /api/admin/talukas/42
-```
-(These will be locked behind Master Admin auth once the Authentication session is built — for now they're open for local testing.)
+1. **Google Client ID.** In https://console.cloud.google.com create a project. Set up the OAuth consent screen (External, app name, support email), then press Publish app. Under Credentials create an OAuth client ID of type *Web application*. Add these Authorised JavaScript origins: `https://www.vaishyavaniparivar.com` and `https://vaishyavaniparivar.com`. Copy the Client ID. The client secret is not needed.
+2. **Database.** In Neon's SQL Editor, paste and run `migrations/008_google_login_and_approvals.sql`. It deletes nothing and is safe to run twice.
+3. **Render > Environment.** Add `GOOGLE_CLIENT_ID` (from step 1) and `ADMIN_EMAILS` (your own Google email; separate several with commas). Keep the existing DB, JWT and Cloudinary values.
+4. **Code.** Put the new files on the `main` branch. Render and GitHub Pages update by themselves. Render's build command must be `npm install`.
+5. **Check.** Open `/admin.html`, sign in with the admin Google account, then register one test member and approve it.
+6. **Before inviting people**, run `migrations/optional/delete_sample_data.sql` in Neon to delete the `[SAMPLE]` entries.
 
-## What's next (Session 2 of Phase 0)
-- Design system setup on frontend (React) — color theme, header/footer, homepage skeleton with placeholder live-registration-counter widget
+After step 5, `ADMIN_SETUP_KEY` can be removed from Render. The old password login no longer exists.
 
+## Who can see what
+
+| | Visitor | Waiting for approval | Approved member | Taluka Admin | Master Admin |
+|---|---|---|---|---|---|
+| Home, About, business names | yes | yes | yes | yes | yes |
+| Own form and matrimony form | | yes | yes | yes | yes |
+| Matches, matrimony, business, community | | | yes | yes | yes |
+| Approve or reject | | | | own area | all |
+| Edit anything, delete, publish, donation pledges | | | | | yes |
+
+Family contact and exact birth details open only after an interest is accepted.
+
+## Horoscope matching
+
+`lib/horoscope.js` finds the Moon's sidereal position (Lahiri) from birth date and time, read as Indian Standard Time, then scores the eight kootas out of 36. Vashya and Yoni tables differ slightly between traditions, so other websites can differ by a point or two. Dosha cancellations are not applied.
+
+## Parked: paid membership
+
+`routes/payments.js` (Razorpay) is kept but switched off. `PAYMENTS_ENABLED=true` turns its routes on; the step where approval sends a payment link still has to be built.

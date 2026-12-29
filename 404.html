@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Vaishya Vani Parivar</title>
+<script>
+// Sends links to the old pages to the right place on the new website
+var map = { 'matrimony.html': '#/matrimony', 'matrimony-detail.html': '#/matrimony', 'my-interests.html': '#/interests', 'business-hub.html': '#/business', 'business-detail.html': '#/business', 'events.html': '#/community/event', 'news.html': '#/community/news', 'listing.html': '#/community', 'listing-detail.html': '#/community', 'register.html': '#/login', 'member-login.html': '#/login' };
+var page = location.pathname.split('/').pop();
+location.replace(/^admin-/.test(page) ? '/admin.html' : '/' + (map[page] || ''));
+</script></head><body><p><a href="/">Open the website</a></p></body></html>
