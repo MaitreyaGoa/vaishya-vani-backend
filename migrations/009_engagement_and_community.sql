@@ -1,7 +1,7 @@
 -- migrations/009_engagement_and_community.sql
 -- Phone alerts, weekly email, several matrimony profiles per account, photos, chat, report/block,
 -- offers, reviews, enquiries, event passes, donors, birthdays and member posts.
--- Safe to run more than once. It does not delete any member data.
+-- Safe to run more than once. It deletes nothing.
 
 -- ---------- Members ----------
 ALTER TABLE users ADD COLUMN IF NOT EXISTS birth_md CHAR(5);            -- 'MM-DD', optional, no year
@@ -42,7 +42,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_interests_pair ON interests(sender_profile
 -- Skips and shortlists belong to one of my profiles
 ALTER TABLE match_choices ADD COLUMN IF NOT EXISTS my_profile_id INTEGER REFERENCES matrimony_profiles(id) ON DELETE CASCADE;
 UPDATE match_choices c SET my_profile_id = (SELECT id FROM matrimony_profiles WHERE user_id = c.user_id ORDER BY id LIMIT 1) WHERE my_profile_id IS NULL;
-DELETE FROM match_choices WHERE my_profile_id IS NULL; -- choices whose own profile no longer exists
 ALTER TABLE match_choices DROP CONSTRAINT IF EXISTS match_choices_pkey;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_match_choice ON match_choices(my_profile_id, profile_id);
 
