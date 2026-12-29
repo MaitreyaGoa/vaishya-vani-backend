@@ -165,9 +165,17 @@ async function api(path, { method = 'GET', body, quiet } = {}) {
   if (body && !(body instanceof FormData)) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(body); }
   const slow = quiet ? 0 : setTimeout(() => toast('Starting up. The first visit can take up to a minute.'), 5000);
   let res;
-  try { res = await fetch(API + path, { method, headers, body }); }
-  catch (e) { throw new Error('Could not connect. Please check your internet and try again.'); }
-  finally { clearTimeout(slow); }
+  // While the server wakes up it can refuse connections, so reading and signing in are tried again for about a minute
+  const again = method === 'GET' || path === '/auth/google', until = Date.now() + 70000;
+  for (;;) {
+    try { res = await fetch(API + path, { method, headers, body }); if (again && [502, 503, 504].includes(res.status) && Date.now() < until) throw new Error('waking'); break; }
+    catch (e) {
+      if (!again || !navigator.onLine || Date.now() > until) { clearTimeout(slow); throw new Error('Could not connect. Please check your internet and try again.'); }
+      if (!quiet) toast('Starting up. The first visit can take up to a minute.');
+      await new Promise((ok) => setTimeout(ok, 3000));
+    }
+  }
+  clearTimeout(slow);
   const data = res.status === 204 ? null : await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && token) { token = null; store.set('vvp_session', null); location.reload(); }
@@ -762,7 +770,7 @@ function translate(root) {
 }
 async function startLanguage() {
   if (LANG === 'en') return;
-  try { const d = await (await fetch('words.json?v=473bbff6')).json(); WORDS = d.words; SKY = new Set(d.sky); } catch (e) { return; }
+  try { const d = await (await fetch('words.json?v=3f4fdf62')).json(); WORDS = d.words; SKY = new Set(d.sky); } catch (e) { return; }
   document.documentElement.lang = LANG;
   document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap">');
   new MutationObserver((list) => { for (const m of list) { if (m.type === 'characterData') translate(m.target); else m.addedNodes.forEach(translate); } }).observe(document.body, { childList: true, subtree: true, characterData: true });

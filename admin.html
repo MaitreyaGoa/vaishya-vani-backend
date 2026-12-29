@@ -99,9 +99,17 @@ async function api(path, { method = 'GET', body, quiet } = {}) {
   if (body && !(body instanceof FormData)) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(body); }
   const slow = quiet ? 0 : setTimeout(() => toast('Starting up. The first visit can take up to a minute.'), 5000);
   let res;
-  try { res = await fetch(API + path, { method, headers, body }); }
-  catch (e) { throw new Error('Could not connect. Please check your internet and try again.'); }
-  finally { clearTimeout(slow); }
+  // While the server wakes up it can refuse connections, so reading and signing in are tried again for about a minute
+  const again = method === 'GET' || path === '/auth/google', until = Date.now() + 70000;
+  for (;;) {
+    try { res = await fetch(API + path, { method, headers, body }); if (again && [502, 503, 504].includes(res.status) && Date.now() < until) throw new Error('waking'); break; }
+    catch (e) {
+      if (!again || !navigator.onLine || Date.now() > until) { clearTimeout(slow); throw new Error('Could not connect. Please check your internet and try again.'); }
+      if (!quiet) toast('Starting up. The first visit can take up to a minute.');
+      await new Promise((ok) => setTimeout(ok, 3000));
+    }
+  }
+  clearTimeout(slow);
   const data = res.status === 204 ? null : await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && token) { token = null; store.set('vvp_session', null); location.reload(); }
