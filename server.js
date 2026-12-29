@@ -13,6 +13,7 @@ const app = express();
 app.disable('x-powered-by');
 app.use(cors());
 app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 app.use('/api', require('./routes/public'));    // no sign-in needed
 app.use('/api', require('./routes/auth'));      // Google sign-in, my account

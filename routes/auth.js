@@ -6,6 +6,9 @@ const { createSession, requireLogin } = require('../middleware/auth');
 const { upload, store, remove } = require('../middleware/upload');
 const crypto = require('crypto');
 const { UserError, h, text, truthy } = require('../lib/util');
+const { keys, allowed, push } = require('../lib/push');
+const mail = require('../lib/mail');
+const { runDue } = require('../lib/jobs');
 const forms = require('../lib/forms');
 const { describe } = require('../lib/horoscope');
 
@@ -65,7 +68,7 @@ router.get('/me', requireLogin, h(async (req, res) => {
   const [loc, matrimony, businesses, unread] = await Promise.all([
     pool.query(`SELECT (SELECT name FROM states WHERE id=$1) AS state_name, (SELECT name FROM districts WHERE id=$2) AS district_name,
                 (SELECT name FROM talukas WHERE id=$3) AS taluka_name`, [u.state_id, u.district_id, u.taluka_id]),
-    pool.query('SELECT * FROM matrimony_profiles WHERE user_id = $1 ORDER BY id LIMIT 1', [u.id]),
+    pool.query(`SELECT mp.*, COALESCE((SELECT json_agg(x.url ORDER BY x.id) FROM matrimony_photos x WHERE x.profile_id = mp.id), '[]') AS photos FROM matrimony_profiles mp WHERE mp.user_id = $1 ORDER BY mp.id`, [u.id]),
     pool.query(`SELECT b.*, COALESCE((SELECT json_agg(p.url ORDER BY p.id) FROM business_photos p WHERE p.business_id = b.id), '[]') AS photos
                 FROM business_profiles b WHERE b.user_id = $1 ORDER BY b.id`, [u.id]),
     pool.query('SELECT COUNT(*)::int AS n FROM notifications WHERE user_id = $1 AND NOT is_read', [u.id]),
@@ -77,7 +80,10 @@ router.get('/me', requireLogin, h(async (req, res) => {
     status: u.approval_status, rejection_reason: u.rejection_reason, role: u.role,
     is_admin: req.isAdmin, is_master: req.isMaster, verified: req.isMaster || u.approval_status === 'approved',
     invite_code: u.invite_code,
-    matrimony: matrimony.rows[0] ? { ...matrimony.rows[0], horoscope: describe(matrimony.rows[0].moon_longitude) } : null, businesses: businesses.rows, unread: unread.rows[0].n,
+    businesses: businesses.rows, unread: unread.rows[0].n,
+    profiles: matrimony.rows.map((m) => ({ ...m, horoscope: describe(m.moon_longitude) })),
+    birth_month: u.birth_md ? Number(u.birth_md.slice(0, 2)) : null, birth_day: u.birth_md ? Number(u.birth_md.slice(3)) : null, blood_group: u.blood_group, is_donor: u.is_donor,
+    weekly_push: u.weekly_push, weekly_email: u.weekly_email, email_on: mail.enabled(),
   });
 }));
 
@@ -103,6 +109,41 @@ router.post('/me', requireLogin, upload.single('photo'), h(async (req, res) => {
   if (photo.public_id !== u.profile_photo_public_id) await remove([u.profile_photo_public_id]);
   res.json({ message: approved ? 'Saved.' : 'Sent for admin approval.' });
 }));
+
+// ---------- Alerts ----------
+router.get('/push-key', requireLogin, h(async (req, res) => res.json({ key: (await keys()).publicKey })));
+router.post('/me/push', requireLogin, h(async (req, res) => {
+  const s = req.body.subscription || {}, k = s.keys || {};
+  if (!allowed(s.endpoint) || !/^[\w-]{60,120}=*$/.test(k.p256dh || '') || !/^[\w-]{16,40}=*$/.test(k.auth || '')) throw new UserError('Alerts are not supported on this browser.');
+  await pool.query(`INSERT INTO push_subscriptions (user_id, endpoint, p256dh, auth) VALUES ($1,$2,$3,$4)
+    ON CONFLICT (endpoint) DO UPDATE SET user_id = $1, p256dh = $3, auth = $4`, [req.user.id, s.endpoint, k.p256dh, k.auth]);
+  await pool.query('DELETE FROM push_subscriptions WHERE user_id = $1 AND id NOT IN (SELECT id FROM push_subscriptions WHERE user_id = $1 ORDER BY id DESC LIMIT 5)', [req.user.id]);
+  push(req.user.id, { title: 'Alerts are on', body: 'We will tell you about new matches and replies.', link: '#/today' }).catch(() => {});
+  res.status(201).json({ message: 'Alerts are on.' });
+}));
+router.delete('/me/push', requireLogin, h(async (req, res) => {
+  await pool.query('DELETE FROM push_subscriptions WHERE user_id = $1 AND endpoint = $2', [req.user.id, text(req.body.endpoint, 1000)]);
+  res.json({ message: 'Alerts are off on this device.' });
+}));
+router.post('/me/settings', requireLogin, h(async (req, res) => {
+  await pool.query('UPDATE users SET weekly_push = $1, weekly_email = $2 WHERE id = $3', [truthy(req.body.weekly_push), truthy(req.body.weekly_email), req.user.id]);
+  res.json({ message: 'Saved.' });
+}));
+// Link in the weekly email. Opening it asks first, because mail apps open links by themselves.
+const stopPage = (body) => `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Vaishya Vani Parivar</title><body style="font:18px/1.6 Arial;max-width:480px;margin:12vh auto;padding:20px;text-align:center">${body}</body>`;
+router.get('/unsubscribe', h(async (req, res) => {
+  const id = Number(req.query.u);
+  if (!Number.isInteger(id) || !mail.checkStop(id, req.query.s)) return res.status(400).send(stopPage('<p>This link is not valid.</p>'));
+  res.send(stopPage(`<p>Stop the weekly email?</p><form method="post" action="/api/unsubscribe?u=${id}&s=${mail.checkStop(id, req.query.s) ? String(req.query.s).replace(/[^a-f0-9]/g, '') : ''}"><button style="font:inherit;padding:10px 24px">Yes, stop</button></form>`));
+}));
+router.post('/unsubscribe', h(async (req, res) => {
+  const id = Number(req.query.u);
+  if (!Number.isInteger(id) || !mail.checkStop(id, req.query.s)) return res.status(400).send(stopPage('<p>This link is not valid.</p>'));
+  await pool.query('UPDATE users SET weekly_email = FALSE WHERE id = $1', [id]);
+  res.send(stopPage('<p>Done. You will not get the weekly email any more.</p>'));
+}));
+// Safe to call by anyone: every job is limited to once per period in the database
+router.post('/jobs/run', h(async (req, res) => { await runDue(); res.json({ status: 'ok' }); }));
 
 router.get('/notifications', requireLogin, h(async (req, res) => {
   const { rows } = await pool.query(
