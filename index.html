@@ -55,6 +55,7 @@ textarea{min-height:96px;resize:vertical}
 dialog{border:0;border-radius:18px;padding:24px;width:min(560px,calc(100vw - 28px));max-height:88vh;margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(40,12,12,.5)}
 dialog.big{width:min(820px,calc(100vw - 20px))}
 .pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+.spin{width:44px;height:44px;margin:auto;border:4px solid var(--goldline);border-top-color:var(--maroon);border-radius:50%;animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
 @media(max-width:640px){.form{grid-template-columns:1fr}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -140,11 +141,11 @@ function toast(msg) {
   const el = $('#toast'); el.textContent = msg; el.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 3500);
 }
-async function api(path, { method = 'GET', body } = {}) {
+async function api(path, { method = 'GET', body, quiet } = {}) {
   const headers = {};
   if (token) headers.Authorization = 'Bearer ' + token;
   if (body && !(body instanceof FormData)) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(body); }
-  const slow = setTimeout(() => toast('Starting up. The first visit can take up to a minute.'), 5000);
+  const slow = quiet ? 0 : setTimeout(() => toast('Starting up. The first visit can take up to a minute.'), 5000);
   let res;
   try { res = await fetch(API + path, { method, headers, body }); }
   catch (e) { throw new Error('Could not connect. Please check your internet and try again.'); }
@@ -168,17 +169,22 @@ function loadGoogle() {
       s.onerror = () => no(new Error('Google sign-in could not load. Please try again.')); document.head.append(s);
     });
     google.accounts.id.initialize({ client_id: google_client_id, callback: async ({ credential }) => {
+      const d = openDialog(t`<div class="center stack" style="padding:18px 6px" role="status"><div class="spin"></div><h2>Signing you in…</h2><p class="soft" id="wait">Please keep this page open.</p></div>`);
+      d.addEventListener('cancel', (e) => e.preventDefault());
+      const slow = setTimeout(() => { const w = $('#wait', d); if (w) w.textContent = 'The server is waking up. This can take up to a minute. Please keep this page open.'; }, 4000);
       try {
-        ({ token } = await api('/auth/google', { method: 'POST', body: { credential, invite: store.get('vvp_invite') } }));
+        ({ token } = await api('/auth/google', { method: 'POST', body: { credential, invite: store.get('vvp_invite') }, quiet: true }));
         store.set('vvp_session', token); await onSignedIn();
       } catch (e) { toast(e.message); }
+      clearTimeout(slow); d.close();
     } });
   })();
   googleReady.catch(() => { googleReady = null; });
   return googleReady;
 }
 async function googleButton(el) {
-  try { await loadGoogle(); google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: 280 }); }
+  put(el, t`<p class="soft">Loading Google sign-in…</p>`);
+  try { await loadGoogle(); put(el, ''); google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: 280 }); }
   catch (e) { put(el, t`<p class="soft">${e.message}</p>`); }
 }
 function signOut() { token = null; store.set('vvp_session', null); window.google?.accounts?.id?.disableAutoSelect(); location.href = location.pathname; location.reload(); }
