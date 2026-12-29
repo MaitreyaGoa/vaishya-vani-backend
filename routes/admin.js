@@ -271,7 +271,7 @@ router.delete('/entry/:kind/:id', h(async (req, res) => {
 // ---------- Events, news, gallery, committee and other content ----------
 router.get('/content/:type', h(async (req, res) => {
   if (!TYPES.includes(req.params.type)) throw new UserError('Not found.', 404);
-  res.json((await pool.query('SELECT * FROM community_listings WHERE type = $1 ORDER BY id DESC LIMIT 500', [req.params.type])).rows);
+  res.json((await pool.query(`SELECT * FROM community_listings WHERE type = $1 AND approval_status = 'approved' ORDER BY id DESC LIMIT 500`, [req.params.type])).rows);
 }));
 const contentValues = (b) => {
   const date = text(b.event_date, 10);

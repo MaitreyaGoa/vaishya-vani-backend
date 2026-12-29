@@ -115,6 +115,13 @@ const between = async (mine, other) => (await pool.query(
   `SELECT id, sender_id, status FROM interests WHERE (sender_profile_id=$1 AND receiver_profile_id=$2) OR (sender_profile_id=$2 AND receiver_profile_id=$1)
    ORDER BY (status='accepted') DESC, id LIMIT 1`, [mine, other])).rows[0] || null;
 
+// With several profiles on one account: use the one already in touch, else the chosen one, else one that can match
+async function pairFor(req, p) {
+  const chosen = await myProfile(req), { rows } = await pool.query('SELECT * FROM matrimony_profiles WHERE user_id = $1 ORDER BY id', [req.user.id]);
+  const list = [chosen, ...rows.filter((r) => r.id !== chosen?.id)].filter(Boolean);
+  for (const me of list) { const link = await between(me.id, p.id); if (link) return { me, link }; }
+  return { me: list.find((m) => m.gender !== p.gender && m.approval_status === 'approved' && !m.engaged_at) || chosen, link: null };
+}
 router.get('/matrimony/:id', requireLogin, requireVerified, h(async (req, res) => {
   const { rows: [p] } = await pool.query(
     `SELECT ${CARD}, ${ACCEPTED} AS accepted, mp.user_id, mp.marital_status, mp.profile_for, mp.gotra, mp.language_preference, mp.family_background, mp.family_introduction,
@@ -124,8 +131,8 @@ router.get('/matrimony/:id', requireLogin, requireVerified, h(async (req, res) =
      LEFT JOIN states s ON s.id = u.state_id LEFT JOIN districts d ON d.id = u.district_id
      WHERE mp.id = $2 AND ((${LIVE}) OR mp.user_id = $1)`, [req.user.id, idParam(req.params.id)]);
   if (!p) throw new UserError('Profile not found.', 404);
-  const mine = p.user_id === req.user.id, me = mine ? null : await myProfile(req);
-  const link = me ? await between(me.id, p.id) : null, open = mine || p.accepted;
+  const mine = p.user_id === req.user.id, { me, link } = mine ? { me: null, link: null } : await pairFor(req, p);
+  const open = mine || p.accepted;
   if (!open && !p.phone_visible) p.family_contact = null;
   const chart = open ? chartOf(p) : null;
   // Exact birth details, chart and horoscope file are shared only after an interest is accepted
@@ -143,7 +150,7 @@ router.get('/matrimony/:id', requireLogin, requireVerified, h(async (req, res) =
   }
   p.horoscope = describe(p.moon_longitude);
   for (const k of ['user_id', 'moon_longitude', 'birth_town', 'accepted']) delete p[k];
-  res.json({ ...p, mine, chart, mangal, guna, choice, interest: link && { id: link.id, status: link.status, sent_by_me: link.sender_id === req.user.id } });
+  res.json({ ...p, mine, my_profile: me && { id: me.id, name: me.candidate_name }, can_send: !!me && me.gender !== p.gender && me.approval_status === 'approved' && !me.engaged_at, chart, mangal, guna, choice, interest: link && { id: link.id, status: link.status, sent_by_me: link.sender_id === req.user.id } });
 }));
 
 // ---------- Interests ----------

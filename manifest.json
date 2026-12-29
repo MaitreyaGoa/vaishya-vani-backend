@@ -1,0 +1,3 @@
+{ "name": "Vaishya Vani Parivar", "short_name": "Vaishya Vani", "description": "Matrimony, business and community for the Vaishya Vani Samaj", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#fbf7ee", "theme_color": "#6d1a26",
+  "icons": [ { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }

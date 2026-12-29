@@ -95,5 +95,5 @@ CREATE TABLE IF NOT EXISTS birthday_wishes (
 INSERT INTO community_listings (type, title, event_date, approval_status)
 SELECT 'festival', f.t, f.d::date, 'approved' FROM (VALUES
  ('Makar Sankranti','2027-01-15'),('Maha Shivaratri','2027-03-06'),('Holika Dahan','2027-03-21'),('Holi','2027-03-22'),('Gudi Padwa','2027-04-07'),
- ('Ram Navami','2027-04-15'),('Akshaya Tritiya','2027-05-09'),('Raksha Bandhan','2027-08-17'),('Ganesh Chaturthi (3 Sept in some panchangs)','2027-09-04'),('Dasara','2027-10-09'),('Diwali','2027-10-29')) f(t,d)
+ ('Ram Navami','2027-04-15'),('Akshaya Tritiya','2027-05-09'),('Raksha Bandhan','2027-08-17'),('Ganesh Chaturthi','2027-09-04'),('Dasara','2027-10-09'),('Diwali','2027-10-29')) f(t,d)
 WHERE NOT EXISTS (SELECT 1 FROM community_listings WHERE type = 'festival');
